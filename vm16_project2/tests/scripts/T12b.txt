@@ -1,0 +1,7 @@
+log off
+run sleeper
+go
+at 200 run countdown
+go
+stats
+quit

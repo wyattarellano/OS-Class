@@ -1,0 +1,35 @@
+PASS  T1a  single-program mode: countdown
+PASS  T1b  single-program mode: sum
+PASS  T1c  single-program mode: fib
+PASS  T1d  single-program mode: longloop
+PASS  T1e  single-program mode: illegal_output
+PASS  T1f  single-program mode: illegal_memory
+PASS  T1g  single-program mode: illegal_opcode
+PASS  T1h  countdown keeps its Project 1 counts
+PASS  T1i  trace shows the process and thread ID
+PASS  T1j  all Project 1 programs together
+PASS  T2  four processes have separate PCBs and TCBs
+PASS  T3  every state transition is logged
+PASS  T4  the timer preempts after exactly Q instructions
+PASS  T5  AC survives switches every 2 instructions
+PASS  T6  FCFS agrees with the hand calculation
+PASS  T7  RR(5) agrees with the hand calculation
+PASS  T8a  FORK, WAIT, exit status, and a second WAIT
+PASS  T8b  a child exiting before WAIT stays a zombie until collected
+PASS  T8c  an orphan keeps running with parent 0
+PASS  T8d  FORK returns -1 when the process table is full
+PASS  T9  a process cannot read the next partition
+PASS  T10  one process runs three threads
+PASS  T11  threads share memory and run while one is blocked
+PASS  T11b  T1 and T2 run while T3 is blocked
+PASS  T12a  the CPU keeps working during I/O
+PASS  T12b  the CPU idles and wakes for SLEEP and late arrivals
+PASS  T13  faulting processes end and the others continue
+PASS  T14a  PCBs and partitions are reused across 40 processes
+PASS  T14b  no table-full errors across 40 processes
+PASS  T14c  the 16th process is refused, then space is reused
+PASS  R-T7  the same script gives the same output
+PASS  R-T11  the same script gives the same output
+PASS  R-T12a  the same script gives the same output
+----
+33 passed, 0 failed

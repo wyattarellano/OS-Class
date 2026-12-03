@@ -1,0 +1,5 @@
+sched rr 5
+run forkwork_fail
+go
+stats
+quit

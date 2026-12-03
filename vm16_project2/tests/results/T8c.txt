@@ -1,0 +1,22 @@
+[boot] VM-16: 4096 words, OS 0x000-0x0FF, 15 partitions of 256 words
+[boot] executing script file 'tests/scripts/T8c.txt'
+vm16> log off
+[os] transition logging OFF
+vm16> sched rr 5
+[os] scheduler set to Round Robin, quantum 5 instructions
+vm16> run orphan
+[os] P1 created (orphan), partition 1, BASE=0x100, main thread T1
+vm16> step 12
+vm16> ps
+
+=== Process Table ===
+PID   PPID    STATE    PART   NAME         EXIT   CPU   
+2     0       RUNNING  2      orphan_child 0      8     
+
+=== Thread Table ===
+TID   PID   STATE    PC       AC       CPU    WAITING_FOR 
+2     2     RUNNING  0x008    29       8      none        
+
+vm16> go
+8 
+vm16> quit

@@ -1,0 +1,5 @@
+[boot] memory 4096 words, timer every 20 instructions
+[boot] loaded 'sum' at partition 1 (BASE=0x100), switching to user mode
+[os] P1 created (sum), partition 1, BASE=0x100, main thread T1
+55 
+[os] program exited: 87 instructions, 4 timer interrupts, 3 system calls

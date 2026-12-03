@@ -1,0 +1,6 @@
+log off
+run peek_next
+run sum
+go
+stats
+quit

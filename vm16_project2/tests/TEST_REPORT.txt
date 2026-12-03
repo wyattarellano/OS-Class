@@ -1,0 +1,802 @@
+VM-16 Project 2: Test Suite
+CSAS 3111 - Operating Systems
+
+Overall result: 33 passed, 0 failed
+
+Where the required tests are
+
+    Test B        T2
+    Test C        T5
+    Experiment D  T6, T7
+    Test E        T8a to T8d
+    Test F        T9
+    Experiment G  T10, T11
+    Test H        T12a
+
+
+T1: PROJECT 1 REGRESSION
+========================
+
+Test: T1a
+Objective: Check that countdown still runs in single-program mode and gives the Project 1 output.
+Input:
+    ./vm16 countdown
+Expected: Prints 5 4 3 2 1, then the program ends without opening the vm16> prompt.
+Actual output (complete copy in tests/results/T1a.txt):
+    [os] P1 created (countdown), partition 1, BASE=0x100, main thread T1
+    5 4 3 2 1 
+    [os] program exited: 33 instructions, 1 timer interrupt, 7 system calls
+Result: PASS. The output is correct and no prompt appeared.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+Test: T1b
+Objective: Check sum in single-program mode.
+Input:
+    ./vm16 sum
+Expected: Adds 1 through 10 and prints 55.
+Actual output (complete copy in tests/results/T1b.txt):
+    [os] P1 created (sum), partition 1, BASE=0x100, main thread T1
+    55 
+    [os] program exited: 87 instructions, 4 timer interrupts, 3 system calls
+Result: PASS. 55 was printed.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+Test: T1c
+Objective: Check fib in single-program mode.
+Input:
+    ./vm16 fib
+Expected: Prints the first ten Fibonacci numbers: 0 1 1 2 3 5 8 13 21 34.
+Actual output (complete copy in tests/results/T1c.txt):
+    [os] P1 created (fib), partition 1, BASE=0x100, main thread T1
+    0 1 1 2 3 5 8 13 21 34 
+    [os] program exited: 137 instructions, 6 timer interrupts, 12 system calls
+Result: PASS. All ten values are correct.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+Test: T1d
+Objective: Check longloop in single-program mode. This program was rewritten for logical addresses and now prints the value its loop computes.
+Input:
+    ./vm16 longloop
+Expected: Prints 100 after its loop finishes.
+Actual output (complete copy in tests/results/T1d.txt):
+    [os] P1 created (longloop), partition 1, BASE=0x100, main thread T1
+    100 
+    [os] program exited: 506 instructions, 25 timer interrupts, 3 system calls
+Result: PASS. 100 was printed.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+Test: T1e
+Objective: Confirm that OUT is still privileged in user mode.
+Input:
+    ./vm16 illegal_output
+Expected: The OUT instruction raises ILLEGAL and the process is stopped.
+Actual output (complete copy in tests/results/T1e.txt):
+    [os] P1 created (illegal_output), partition 1, BASE=0x100, main thread T1
+    [os] ILLEGAL instruction: P1.T1 at PC=0x001
+Result: PASS. ILLEGAL was raised at PC=0x001, which is the OUT instruction.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+Test: T1f
+Objective: Confirm that illegal_memory, changed as Rule 2 requires, now goes past the partition limit.
+Input:
+    ./vm16 illegal_memory
+Expected: The access to logical address 0x100 is outside 0x000-0x0FF, so the CPU raises MEMFAULT.
+Actual output (complete copy in tests/results/T1f.txt):
+    [os] P1 created (illegal_memory), partition 1, BASE=0x100, main thread T1
+    [os] MEMFAULT: P1.T1 at PC=0x001 attempted illegal access to 0x100 (limit 0x100)
+Result: PASS. MEMFAULT reports address 0x100 and limit 0x100.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+Test: T1g
+Objective: Confirm that an undefined opcode (11-15) still raises ILLEGAL. Project 1 had no separate program for this, so illegal_opcode was added.
+Input:
+    ./vm16 illegal_opcode
+Expected: The undefined opcode raises ILLEGAL.
+Actual output (complete copy in tests/results/T1g.txt):
+    [os] P1 created (illegal_opcode), partition 1, BASE=0x100, main thread T1
+    [os] ILLEGAL instruction: P1.T1 at PC=0x001
+Result: PASS. ILLEGAL was raised at PC=0x001.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+Test: T1h
+Objective: Check that countdown still executes the same work as in Project 1, measured by its counters.
+Input:
+    ./vm16 countdown
+Expected: 33 instructions, 1 timer interrupt and 7 system calls, the same counts as Project 1.
+Actual output (complete copy in tests/results/T1a.txt):
+    [os] program exited: 33 instructions, 1 timer interrupt, 7 system calls
+Result: PASS. All three counts match.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+Test: T1i
+Objective: Check that tracing still works and now includes the process and thread on each line.
+Input:
+    ./vm16 countdown --trace
+Expected: Each instruction is listed with P1.T1, PC, IR and AC. The first instruction is LOADI 5 at PC=0x000.
+Actual output (complete copy in tests/results/T1i.txt):
+      P1.T1 PC=0x000 IR=0x5005 (LOADI   0x005) AC=5
+      P1.T1 PC=0x001 IR=0x200A (STORE   0x00A) AC=5
+      P1.T1 PC=0x002 IR=0x100A (LOAD    0x00A) AC=5
+      P1.T1 PC=0x003 IR=0x9001 (SYSCALL 0x001) AC=5
+    5   P1.T1 PC=0x004 IR=0x400B (SUB     0x00B) AC=4
+      P1.T1 PC=0x005 IR=0x200A (STORE   0x00A) AC=4
+      P1.T1 PC=0x006 IR=0x7008 (JZ      0x008) AC=4
+Result: PASS. The trace has the expected format and AC follows the program correctly.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+Test: T1j
+Objective: Run all six Project 1 programs together to confirm they work side by side in separate partitions.
+Input:
+    log off
+    sched fcfs
+    run countdown
+    run sum
+    run fib
+    run longloop
+    run illegal_output
+    run illegal_memory
+    go
+    stats
+    quit
+Expected: The four normal programs print 5 4 3 2 1, 55, the Fibonacci numbers and 100. illegal_output raises ILLEGAL and illegal_memory raises MEMFAULT.
+Actual output (complete copy in tests/results/T1j.txt):
+    5 4 3 2 1 
+    55 
+    0 1 1 2 3 5 8 13 21 34 
+    100 
+    [os] ILLEGAL instruction: P5.T5 at PC=0x001
+    [os] MEMFAULT: P6.T6 at PC=0x001 attempted illegal access to 0x100 (limit 0x100)
+    PID   NAME             EXIT   ARRIVAL  START    FINISH   CPU    WAITING  TURNAROUND  RESPONSE
+    1     countdown        0      0        0        33       33     0        33          0       
+    2     sum              55     0        35       122      87     35       122         35      
+    3     fib              0      0        124      261      137    124      261         124     
+    4     longloop         100    0        263      769      506    263      769         263     
+    5     illegal_output   -1     0        771      773      2      771      773         771     
+    6     illegal_memory   -1     0        775      777      2      775      777         775     
+Result: PASS. Every result is correct, and both faulting programs have exit status -1.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+
+T2: MULTIPLE-PROCESS EXECUTION (REQUIRED TEST B)
+================================================
+
+Test: T2
+Objective: Show that four different programs have their own PCBs and TCBs, and that the saved state of each one is tracked.
+Input:
+    log off
+    run countdown
+    run sum
+    run fib
+    run longloop
+    step 10
+    ps
+    go
+    quit
+Expected: After 10 cycles, ps shows four processes in partitions 1 to 4, each with its own thread. Under RR(5) with 2 cycles of overhead, P1 and P2 have each run 5 instructions and P3 has just been dispatched. All four programs then finish with correct output.
+Actual output (complete copy in tests/results/T2.txt):
+    vm16> step 10
+    === Process Table ===
+    PID   PPID    STATE    PART   NAME         EXIT   CPU   
+    1     0       READY    1      countdown    0      5     
+    2     0       READY    2      sum          0      5     
+    3     0       RUNNING  3      fib          0      0     
+    4     0       READY    4      longloop     0      0     
+    === Thread Table ===
+    TID   PID   STATE    PC       AC       CPU    WAITING_FOR 
+    1     1     READY    0x005    4        5      none        
+    2     2     READY    0x005    0        5      none        
+    3     3     RUNNING  0x000    0        0      none        
+    4     4     READY    0x000    0        0      none        
+    vm16> go
+    4 0 3 2 1 1 
+    1 2 3 5 55 
+    8 13 21 34 
+    100 
+Result: PASS. The saved PC of P1 and P2 is 0x005, which matches 5 instructions executed, and the saved AC values differ between processes. The printed values from different programs interleave because the processes share the CPU, and each program's own sequence stays correct.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+
+T3: PROCESS-STATE TRANSITIONS
+=============================
+
+Test: T3
+Objective: Check that every required state transition happens and gets logged with its time and reason.
+Input:
+    sched rr 2
+    run iobound
+    run burst 12
+    go
+    quit
+Expected: The log contains NEW -> READY, READY -> RUNNING, RUNNING -> READY (quantum expired), RUNNING -> BLOCKED (I/O request), BLOCKED -> READY (I/O completed) and RUNNING -> EXIT.
+Actual output (complete copy in tests/results/T3.txt):
+    [t=0] P1.T1 NEW -> READY      (thread created)
+    [t=0] P2.T2 NEW -> READY      (thread created)
+    [t=0] P1.T1 READY -> RUNNING
+    3 [t=2] P1.T1 RUNNING -> READY      (quantum expired)
+    [t=4] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+    [t=6] P2.T2 RUNNING -> READY      (quantum expired)
+    [t=8] P1.T1 READY -> RUNNING      (2 cycles switch overhead)
+    [t=9] P1.T1 RUNNING -> BLOCKED      (I/O request)
+    [t=11] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+    [t=13] P2.T2 RUNNING -> READY      (quantum expired)
+    [t=13] P2.T2 READY -> RUNNING
+    [t=15] P2.T2 RUNNING -> READY      (quantum expired)
+    [t=15] P2.T2 READY -> RUNNING
+    [t=17] P2.T2 RUNNING -> READY      (quantum expired)
+    [t=17] P2.T2 READY -> RUNNING
+    [t=19] P2.T2 RUNNING -> READY      (quantum expired)
+    [t=19] P2.T2 READY -> RUNNING
+    [t=21] P2.T2 RUNNING -> EXIT      (syscall exit)
+    [t=24] P1.T1 BLOCKED -> READY      (I/O completed)
+Result: PASS. All six transitions appear. I/O requested at t=9 completes at t=24, which is the default 15 cycles.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+
+T4: TIMER-DRIVEN CONTEXT SWITCHING
+==================================
+
+Test: T4
+Objective: Check that the timer preempts after exactly Q instructions and that switch overhead is charged correctly.
+Input:
+    sched rr 5
+    set switch_proc 2
+    run burst 12
+    run burst 12
+    go
+    stats
+    quit
+Expected: Worked out by hand for two 12-instruction processes, Q=5 and 2 cycles per switch: P1 0-5, P2 7-12, P1 14-19, P2 21-26, P1 28-30, P2 32-34. That gives 34 cycles, 24 user instructions, 10 overhead cycles and 5 process switches.
+Actual output (complete copy in tests/results/T4.txt):
+    [t=0] P1.T1 READY -> RUNNING
+    [t=5] P1.T1 RUNNING -> READY      (quantum expired)
+    [t=7] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+    [t=12] P2.T2 RUNNING -> READY      (quantum expired)
+    [t=14] P1.T1 READY -> RUNNING      (2 cycles switch overhead)
+    [t=19] P1.T1 RUNNING -> READY      (quantum expired)
+    [t=21] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+    [t=26] P2.T2 RUNNING -> READY      (quantum expired)
+    [t=28] P1.T1 READY -> RUNNING      (2 cycles switch overhead)
+    [t=30] P1.T1 RUNNING -> EXIT      (syscall exit)
+    [t=32] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+    [t=34] P2.T2 RUNNING -> EXIT      (syscall exit)
+    Total simulated cycles: 34
+    User instructions:      24 (70.6%)
+    Kernel overhead cycles: 10 (29.4%)
+    Process switches:       5
+Result: PASS. Every switch happens at the time worked out by hand, and the totals match.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+
+T5: REGISTER PRESERVATION (REQUIRED TEST C)
+===========================================
+
+Test: T5
+Objective: Check that AC survives context switches. In both programs AC holds a value across several instructions, and a quantum of 2 interrupts them in the middle of that work.
+Input:
+    log off
+    sched rr 2
+    run acc_up
+    run acc_down
+    go
+    stats
+    quit
+Expected: acc_up adds a net 7 per pass for 50 passes, starting from 0, so 50 x 7 = 350. acc_down subtracts a net 9 per pass for 50 passes, starting from 1000, so 1000 - 450 = 550.
+Actual output (complete copy in tests/results/T5.txt):
+    350 
+    550 
+    Total simulated cycles: 2012
+    Process switches:       503
+    PID   NAME             EXIT   ARRIVAL  START    FINISH   CPU    WAITING  TURNAROUND  RESPONSE
+    1     acc_up           350    0        0        2009     503    1506     2009        0       
+    2     acc_down         550    0        4        2012     503    1509     2012        4       
+Result: PASS. Both results are correct after 503 process switches. A lost or mixed-up AC would have changed at least one of these values.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+
+T6: FCFS SCHEDULING
+===================
+
+Test: T6
+Objective: Compare the FCFS schedule for the Experiment D workload with a hand calculation.
+Input:
+    log off
+    sched fcfs
+    run burst 30
+    run burst 12
+    run burst 20
+    at 5 run burst 8
+    go
+    stats
+    quit
+Expected: By hand, with 2 cycles per switch: P1 0-30, P2 32-44, P3 46-66, P4 68-76. Total 76 cycles and 3 switches. Waiting times are P1 0, P2 32, P3 46, P4 63 (P4 arrives at t=5).
+Actual output (complete copy in tests/results/T6.txt):
+    Total simulated cycles: 76
+    Kernel overhead cycles: 6 (7.9%)
+    Process switches:       3
+    PID   NAME             EXIT   ARRIVAL  START    FINISH   CPU    WAITING  TURNAROUND  RESPONSE
+    1     burst_30         29     0        0        30       30     0        30          0       
+    2     burst_12         11     0        32       44       12     32       44          32      
+    3     burst_20         19     0        46       66       20     46       66          46      
+    4     burst_8          7      5        68       76       8      63       71          63      
+    Average Turnaround Time: 52.75 cycles
+    Average Waiting Time:    35.25 cycles
+    Average Response Time:   35.25 cycles
+    Throughput:              5.26 processes / 100 cycles
+Result: PASS. Every start, finish, waiting, turnaround and response value agrees with the hand calculation.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+
+T7: ROUND ROBIN SCHEDULING
+==========================
+
+Test: T7
+Objective: Compare the RR(5) schedule for the same workload with a hand calculation.
+Input:
+    log off
+    sched rr 5
+    run burst 30
+    run burst 12
+    run burst 20
+    at 5 run burst 8
+    go
+    stats
+    quit
+Expected: By hand: P1 0-5, P2 7-12, P3 14-19, P1 21-26, P4 28-33, P2 35-40, P3 42-47, P1 49-54, P4 56-59, P2 61-63, P3 65-70, P1 72-77, P3 79-84, P1 86-96. Total 96 cycles and 13 switches. Finish times are P1 96, P2 63, P3 84, P4 59.
+Actual output (complete copy in tests/results/T7.txt):
+    Total simulated cycles: 96
+    Kernel overhead cycles: 26 (27.1%)
+    Process switches:       13
+    PID   NAME             EXIT   ARRIVAL  START    FINISH   CPU    WAITING  TURNAROUND  RESPONSE
+    1     burst_30         29     0        0        96       30     66       96          0       
+    2     burst_12         11     0        7        63       12     51       63          7       
+    3     burst_20         19     0        14       84       20     64       84          14      
+    4     burst_8          7      5        28       59       8      46       54          23      
+    Average Turnaround Time: 74.25 cycles
+    Average Waiting Time:    56.75 cycles
+    Average Response Time:   11.00 cycles
+    Throughput:              4.17 processes / 100 cycles
+Result: PASS. The simulator matches the hand calculation. At t=5 P1's quantum expires first, so P1 joins the queue ahead of the arriving P4.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+
+T8: PARENT AND CHILD PROCESSES (REQUIRED TEST E)
+================================================
+
+Test: T8a
+Objective: Check FORK, WAIT and exit status collection, including a WAIT when there are no children left.
+Input:
+    log off
+    run forkdemo
+    go
+    run waitdemo
+    go
+    quit
+Expected: forkdemo prints 7 from the child and then 42, the exit status the parent collects. waitdemo collects 42, and its second WAIT has no child left, so it returns -1.
+Actual output (complete copy in tests/results/T8a.txt):
+    vm16> log off
+    [os] transition logging OFF
+    vm16> run forkdemo
+    [os] P1 created (forkdemo), partition 1, BASE=0x100, main thread T1
+    vm16> go
+    7 42 
+    vm16> run waitdemo
+    [os] P3 created (waitdemo), partition 1, BASE=0x100, main thread T3
+    vm16> go
+    42 -1 
+    vm16> quit
+Result: PASS. The output is 7 42 and then 42 -1.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+Test: T8b
+Objective: Show a child that exits before its parent waits, which is the zombie case in Task E3.
+Input:
+    log off
+    sched rr 5
+    run zombie
+    step 20
+    ps
+    go
+    ps
+    quit
+Expected: While the parent is still in its loop, ps shows the child in EXIT with parent 1, partition 0 and exit status 5. The partition has been freed but the PCB is kept. After WAIT the parent prints 5 and the PCB is gone.
+Actual output (complete copy in tests/results/T8b.txt):
+    vm16> step 20
+    vm16> ps
+    === Process Table ===
+    PID   PPID    STATE    PART   NAME         EXIT   CPU   
+    1     0       RUNNING  1      zombie       0      17    
+    2     1       EXIT     0      zombie_child 5      3     
+    === Thread Table ===
+    TID   PID   STATE    PC       AC       CPU    WAITING_FOR 
+    1     1     RUNNING  0x005    37       17     none        
+    2     2     EXIT     0x00F    5        3      none        
+    vm16> go
+    5 
+    vm16> ps
+    === Process Table ===
+    PID   PPID    STATE    PART   NAME         EXIT   CPU   
+    === Thread Table ===
+    TID   PID   STATE    PC       AC       CPU    WAITING_FOR 
+Result: PASS. The first ps shows the zombie, and the second ps is empty after the status was collected.
+Failures and corrections: The first version of this test failed (32 passed, 1 failed) because ps did not show P2 in EXIT. The script used FCFS and stopped after 10 cycles, when the parent was still running and the child had not started. The operating system was behaving correctly and the test was wrong. The script now uses sched rr 5 and step 20, so the child exits before the parent calls WAIT.
+------------------------------------------------------------------------------
+
+Test: T8c
+Objective: Show a parent that exits before its child, which is the orphan case in Task E3.
+Input:
+    log off
+    sched rr 5
+    run orphan
+    step 12
+    ps
+    go
+    quit
+Expected: The parent exits immediately. The child keeps running, its parent ID becomes 0, and it prints 8 when its loop ends.
+Actual output (complete copy in tests/results/T8c.txt):
+    vm16> step 12
+    vm16> ps
+    === Process Table ===
+    PID   PPID    STATE    PART   NAME         EXIT   CPU   
+    2     0       RUNNING  2      orphan_child 0      8     
+    === Thread Table ===
+    TID   PID   STATE    PC       AC       CPU    WAITING_FOR 
+    2     2     RUNNING  0x008    29       8      none        
+    vm16> go
+    8 
+Result: PASS. ps shows the child with PPID 0, and it finished normally.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+Test: T8d
+Objective: Check process creation when no more processes can be created (Task E3).
+Input:
+    log off
+    sched fcfs
+    run forkfull
+    go
+    ps
+    run countdown
+    go
+    quit
+Expected: forkfull keeps forking until FORK fails. The failed FORK returns -1, which the program prints. Afterwards the space is released and a new program can run. There are 15 partitions, so the partitions run out before the 16-entry process table does.
+Actual output (complete copy in tests/results/T8d.txt):
+    vm16> run forkfull
+    [os] P1 created (forkfull), partition 1, BASE=0x100, main thread T1
+    vm16> go
+    -1 
+    vm16> ps
+    PID   PPID    STATE    PART   NAME         EXIT   CPU   
+    TID   PID   STATE    PC       AC       CPU    WAITING_FOR 
+    vm16> run countdown
+    [os] P16 created (countdown), partition 1, BASE=0x100, main thread T16
+    vm16> go
+    5 4 3 2 1 
+Result: PASS. -1 was printed, and countdown then ran correctly in partition 1.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+
+T9: PROCESS MEMORY ISOLATION (REQUIRED TEST F)
+==============================================
+
+Test: T9
+Objective: Check that a process cannot read the partition after its own while another process is doing normal work.
+Input:
+    log off
+    run peek_next
+    run sum
+    go
+    stats
+    quit
+Expected: peek_next, in partition 1, runs LOAD 0x100. Without the LIMIT check this would read the first word of partition 2. Instead MEMFAULT is raised, the process ends with status -1, and sum still prints 55.
+Actual output (complete copy in tests/results/T9.txt):
+    [os] MEMFAULT: P1.T1 at PC=0x000 attempted illegal access to 0x100 (limit 0x100)
+    55 
+    PID   NAME             EXIT   ARRIVAL  START    FINISH   CPU    WAITING  TURNAROUND  RESPONSE
+    1     peek_next        -1     0        0        1        1      0        1           0       
+    2     sum              55     0        3        90       87     3        90          3       
+Result: PASS. The fault names P1.T1 and address 0x100, and the other process finished with the right answer.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+
+T10: THREAD CREATION AND EXECUTION (PART G)
+===========================================
+
+Test: T10
+Objective: Check that one process can run three threads, each with its own saved state.
+Input:
+    log off
+    run threaddemo
+    step 12
+    ps
+    go
+    quit
+Expected: ps shows three threads in process 1 with different PCs and AC values. T3 is blocked on the I/O device. T3 prints 777 after its I/O, and T1 prints the final shared value, 200.
+Actual output (complete copy in tests/results/T10.txt):
+    vm16> log off
+    [os] transition logging OFF
+    vm16> run threaddemo
+    [os] P1 created (threaddemo), partition 1, BASE=0x100, main thread T1
+    vm16> step 12
+    0 
+    vm16> ps
+    
+    === Process Table ===
+    PID   PPID    STATE    PART   NAME         EXIT   CPU   
+    1     0       RUNNING  1      threaddemo   0      12    
+    
+    === Thread Table ===
+    TID   PID   STATE    PC       AC       CPU    WAITING_FOR 
+    1     1     RUNNING  0x005    3        6      none        
+    2     1     READY    0x01E    4        5      none        
+    3     1     BLOCKED  0x023    0        1      I/O device  
+    
+    vm16> go
+    0 
+    777 
+    20 
+    20 
+    40 
+    200 
+    vm16> quit
+Result: PASS. The three threads have separate PC and AC values, and both 777 and 200 were printed.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+
+T11: THREAD RESOURCE SHARING (PART G)
+=====================================
+
+Test: T11
+Objective: Check that threads share the process's memory. T1 adds to a shared variable and T2 prints it.
+Input:
+    run threaddemo
+    go
+    quit
+Expected: T2 prints values that increase as T1 updates the variable. T1 adds 10 per pass for 20 passes, so the final value is 200. T3 blocks for I/O.
+Actual output (complete copy in tests/results/T11.txt):
+    [t=0] P1.T1 NEW -> READY      (thread created)
+    [t=0] P1.T1 READY -> RUNNING
+    [t=2] P1.T2 NEW -> READY      (thread created)
+    [t=5] P1.T3 NEW -> READY      (thread created)
+    [t=5] P1.T1 RUNNING -> READY      (quantum expired)
+    [t=6] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+    [t=11] P1.T2 RUNNING -> READY      (quantum expired)
+    [t=12] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+    [t=13] P1.T3 RUNNING -> BLOCKED      (I/O request)
+    [t=14] P1.T1 READY -> RUNNING      (1 cycles switch overhead)
+    [t=19] P1.T1 RUNNING -> READY      (quantum expired)
+    [t=20] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+    0 [t=25] P1.T2 RUNNING -> READY      (quantum expired)
+    [t=26] P1.T1 READY -> RUNNING      (1 cycles switch overhead)
+    777 
+    20 
+    20 
+    40 
+    200 
+Result: PASS. The values T2 prints come from T1's updates, and T1 prints 200 at the end. Switches between these threads cost 1 cycle, as required for threads of the same process.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+Test: T11b
+Objective: Check that T1 and T2 keep running while T3 is blocked.
+Input:
+    Same script as T11.
+Expected: Between P1.T3 RUNNING -> BLOCKED and P1.T3 BLOCKED -> READY, the log shows both T1 and T2 being dispatched.
+Actual output (complete copy in tests/results/T11.txt):
+    [t=0] P1.T1 READY -> RUNNING
+    [t=6] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+    [t=13] P1.T3 RUNNING -> BLOCKED      (I/O request)
+    [t=14] P1.T1 READY -> RUNNING      (1 cycles switch overhead)
+    [t=20] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+    [t=26] P1.T1 READY -> RUNNING      (1 cycles switch overhead)
+    [t=28] P1.T3 BLOCKED -> READY      (I/O completed)
+Result: PASS. T3 blocks at t=13 and wakes at t=28. T1 runs at t=14 and t=26, and T2 runs at t=20.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+
+T12: BLOCKING AND SIMULATED I/O (REQUIRED TEST H)
+=================================================
+
+Test: T12a
+Objective: Check that the CPU keeps doing other work while processes wait for I/O, and that the device serves one request at a time.
+Input:
+    sched rr 5
+    run longloop
+    run iobound
+    run iobound
+    go
+    stats
+    quit
+Expected: One CPU-bound and two I/O-bound processes under RR(5). The CPU-bound process keeps the CPU busy, so there are no idle cycles. If two requests overlap, the second one waits for the first to finish. longloop prints 100.
+Actual output (complete copy in tests/results/T12a.txt):
+    3 [t=10] P2.T2 RUNNING -> BLOCKED      (I/O request)
+    3 [t=15] P3.T3 RUNNING -> BLOCKED      (I/O request)
+    [t=25] P2.T2 BLOCKED -> READY      (I/O completed)
+    [t=40] P3.T3 BLOCKED -> READY      (I/O completed)
+    2 [t=46] P2.T2 RUNNING -> BLOCKED      (I/O request)
+    [t=62] P2.T2 BLOCKED -> READY      (I/O completed)
+    100 
+    Total simulated cycles: 606
+    User instructions:      558 (92.1%)
+    Idle cycles:            0 (0.0%)
+    Process switches:       24
+    PID   NAME             EXIT   ARRIVAL  START    FINISH   CPU    WAITING  TURNAROUND  RESPONSE
+    1     longloop         100    0        0        606      506    100      606         0       
+    2     iobound          0      0        7        135      26     62       135         7       
+    3     iobound          0      0        12       153      26     70       153         12      
+Result: PASS. There were 0 idle cycles. P2's request finishes at t=25 and P3's, which was waiting behind it, finishes 15 cycles later at t=40. A few later completions appear 16 cycles after the request. For example, P2 requests I/O at t=46 and the completion is logged at t=62. The device finished at t=61, in the middle of 2 cycles of switch overhead, and the interrupt is handled when the overhead ends.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+Test: T12b
+Objective: Check that the CPU can idle, and that sleeping threads and late arrivals still wake it up.
+Input:
+    log off
+    run sleeper
+    go
+    at 200 run countdown
+    go
+    stats
+    quit
+Expected: sleeper sleeps for 10 cycles and then prints 3. The CPU then has nothing to do until countdown arrives at t=200. Idle cycles must be counted.
+Actual output (complete copy in tests/results/T12b.txt):
+    3 
+    [os] scheduled 'run countdown' at t=200
+    5 4 3 2 1 
+    Total simulated cycles: 236
+    User instructions:      40 (16.9%)
+    Idle cycles:            194 (82.2%)
+    PID   NAME             EXIT   ARRIVAL  START    FINISH   CPU    WAITING  TURNAROUND  RESPONSE
+    1     sleeper          0      0        0        17       7      0        17          0       
+    2     countdown        0      200      203      236      33     3        36          3       
+Result: PASS. Both programs ran at the right times and 194 idle cycles were counted.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+
+T13: FAULT HANDLING WITHOUT SYSTEM-WIDE TERMINATION
+===================================================
+
+Test: T13
+Objective: Check that faulting processes end without stopping the rest of the system.
+Input:
+    log off
+    run illegal_output
+    run illegal_memory
+    run illegal_opcode
+    run fib
+    go
+    stats
+    quit
+Expected: The three faulting programs each end with status -1, and fib still prints all ten values.
+Actual output (complete copy in tests/results/T13.txt):
+    [os] ILLEGAL instruction: P1.T1 at PC=0x001
+    [os] MEMFAULT: P2.T2 at PC=0x001 attempted illegal access to 0x100 (limit 0x100)
+    [os] ILLEGAL instruction: P3.T3 at PC=0x001
+    0 1 1 2 3 5 8 13 21 34 
+    PID   NAME             EXIT   ARRIVAL  START    FINISH   CPU    WAITING  TURNAROUND  RESPONSE
+    1     illegal_output   -1     0        0        2        2      0        2           0       
+    2     illegal_memory   -1     0        4        6        2      4        6           4       
+    3     illegal_opcode   -1     0        8        10       2      8        10          8       
+    4     fib              0      0        12       149      137    12       149         12      
+Result: PASS. All three faults were handled, and fib finished with exit status 0.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+
+T14: PROCESS AND THREAD CLEANUP
+===============================
+
+Test: T14a
+Objective: Check that PCBs and partitions are released, by running far more processes than the system can hold at once.
+Input:
+    log off
+    run burst 5 and go, repeated 40 times
+    ps
+    quit
+    (full script in tests/scripts/T14a.txt)
+Expected: All 40 processes are created one after another, and partition 1 is reused each time. ps is empty at the end.
+Actual output (complete copy in tests/results/T14a.txt):
+    [os] P1 created (burst_5), partition 1, BASE=0x100, main thread T1
+    [os] P2 created (burst_5), partition 1, BASE=0x100, main thread T2
+    [os] P39 created (burst_5), partition 1, BASE=0x100, main thread T39
+    [os] P40 created (burst_5), partition 1, BASE=0x100, main thread T40
+    === Process Table ===
+    PID   PPID    STATE    PART   NAME         EXIT   CPU   
+    === Thread Table ===
+    TID   PID   STATE    PC       AC       CPU    WAITING_FOR 
+Result: PASS. P40 was created in partition 1 and nothing was left in the tables.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+Test: T14b
+Objective: Check that the run in T14a never ran out of space.
+Input:
+    Same script as T14a.
+Expected: The output contains no error messages.
+Actual output (complete copy in tests/results/T14a.txt):
+    (no line of tests/results/T14a.txt contains the word 'error')
+Result: PASS. A search of the output found no errors.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+Test: T14c
+Objective: Check the limit of 15 partitions, and that the space can be used again afterwards.
+Input:
+    log off
+    run burst 5, repeated 16 times
+    go
+    run countdown
+    go
+    quit
+    (full script in tests/scripts/T14c.txt)
+Expected: Processes 1 to 15 are created. The 16th is refused with an error. After the others finish, countdown runs in a freed partition.
+Actual output (complete copy in tests/results/T14c.txt):
+    [os] P1 created (burst_5), partition 1, BASE=0x100, main thread T1
+    [os] P15 created (burst_5), partition 15, BASE=0xF00, main thread T15
+    [os] error: no free memory partition
+    vm16> go
+    [os] P16 created (countdown), partition 1, BASE=0x100, main thread T16
+    vm16> go
+    5 4 3 2 1 
+Result: PASS. The 16th process was refused and countdown then ran in partition 1.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+
+REPEATABILITY (PART I)
+======================
+
+Test: R-T7
+Objective: Check that the same script always gives the same output.
+Input:
+    Run tests/scripts/T7.txt a second time and compare it with tests/results/T7.txt using cmp.
+Expected: The two outputs are identical.
+Actual output (complete copy in tests/results/T7.txt):
+    (cmp found no differences)
+Result: PASS. The output was identical byte for byte.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+Test: R-T11
+Objective: Check that the same script always gives the same output.
+Input:
+    Run tests/scripts/T11.txt a second time and compare it with tests/results/T11.txt using cmp.
+Expected: The two outputs are identical.
+Actual output (complete copy in tests/results/T11.txt):
+    (cmp found no differences)
+Result: PASS. The output was identical byte for byte.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+
+Test: R-T12a
+Objective: Check that the same script always gives the same output.
+Input:
+    Run tests/scripts/T12a.txt a second time and compare it with tests/results/T12a.txt using cmp.
+Expected: The two outputs are identical.
+Actual output (complete copy in tests/results/T12a.txt):
+    (cmp found no differences)
+Result: PASS. The output was identical byte for byte.
+Failures and corrections: None.
+------------------------------------------------------------------------------
+

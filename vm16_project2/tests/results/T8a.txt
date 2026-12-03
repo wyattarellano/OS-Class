@@ -1,0 +1,13 @@
+[boot] VM-16: 4096 words, OS 0x000-0x0FF, 15 partitions of 256 words
+[boot] executing script file 'tests/scripts/T8a.txt'
+vm16> log off
+[os] transition logging OFF
+vm16> run forkdemo
+[os] P1 created (forkdemo), partition 1, BASE=0x100, main thread T1
+vm16> go
+7 42 
+vm16> run waitdemo
+[os] P3 created (waitdemo), partition 1, BASE=0x100, main thread T3
+vm16> go
+42 -1 
+vm16> quit

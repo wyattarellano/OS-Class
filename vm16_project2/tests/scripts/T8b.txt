@@ -1,0 +1,8 @@
+log off
+sched rr 5
+run zombie
+step 20
+ps
+go
+ps
+quit

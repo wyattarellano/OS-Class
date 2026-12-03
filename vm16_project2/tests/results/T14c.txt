@@ -1,0 +1,42 @@
+[boot] VM-16: 4096 words, OS 0x000-0x0FF, 15 partitions of 256 words
+[boot] executing script file 'tests/scripts/T14c.txt'
+vm16> log off
+[os] transition logging OFF
+vm16> run burst 5
+[os] P1 created (burst_5), partition 1, BASE=0x100, main thread T1
+vm16> run burst 5
+[os] P2 created (burst_5), partition 2, BASE=0x200, main thread T2
+vm16> run burst 5
+[os] P3 created (burst_5), partition 3, BASE=0x300, main thread T3
+vm16> run burst 5
+[os] P4 created (burst_5), partition 4, BASE=0x400, main thread T4
+vm16> run burst 5
+[os] P5 created (burst_5), partition 5, BASE=0x500, main thread T5
+vm16> run burst 5
+[os] P6 created (burst_5), partition 6, BASE=0x600, main thread T6
+vm16> run burst 5
+[os] P7 created (burst_5), partition 7, BASE=0x700, main thread T7
+vm16> run burst 5
+[os] P8 created (burst_5), partition 8, BASE=0x800, main thread T8
+vm16> run burst 5
+[os] P9 created (burst_5), partition 9, BASE=0x900, main thread T9
+vm16> run burst 5
+[os] P10 created (burst_5), partition 10, BASE=0xA00, main thread T10
+vm16> run burst 5
+[os] P11 created (burst_5), partition 11, BASE=0xB00, main thread T11
+vm16> run burst 5
+[os] P12 created (burst_5), partition 12, BASE=0xC00, main thread T12
+vm16> run burst 5
+[os] P13 created (burst_5), partition 13, BASE=0xD00, main thread T13
+vm16> run burst 5
+[os] P14 created (burst_5), partition 14, BASE=0xE00, main thread T14
+vm16> run burst 5
+[os] P15 created (burst_5), partition 15, BASE=0xF00, main thread T15
+vm16> run burst 5
+[os] error: no free memory partition
+vm16> go
+vm16> run countdown
+[os] P16 created (countdown), partition 1, BASE=0x100, main thread T16
+vm16> go
+5 4 3 2 1 
+vm16> quit

@@ -1,0 +1,83 @@
+log off
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+run burst 5
+go
+ps
+quit

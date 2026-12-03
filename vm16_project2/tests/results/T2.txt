@@ -1,0 +1,35 @@
+[boot] VM-16: 4096 words, OS 0x000-0x0FF, 15 partitions of 256 words
+[boot] executing script file 'tests/scripts/T2.txt'
+vm16> log off
+[os] transition logging OFF
+vm16> run countdown
+[os] P1 created (countdown), partition 1, BASE=0x100, main thread T1
+vm16> run sum
+[os] P2 created (sum), partition 2, BASE=0x200, main thread T2
+vm16> run fib
+[os] P3 created (fib), partition 3, BASE=0x300, main thread T3
+vm16> run longloop
+[os] P4 created (longloop), partition 4, BASE=0x400, main thread T4
+vm16> step 10
+5 vm16> ps
+
+=== Process Table ===
+PID   PPID    STATE    PART   NAME         EXIT   CPU   
+1     0       READY    1      countdown    0      5     
+2     0       READY    2      sum          0      5     
+3     0       RUNNING  3      fib          0      0     
+4     0       READY    4      longloop     0      0     
+
+=== Thread Table ===
+TID   PID   STATE    PC       AC       CPU    WAITING_FOR 
+1     1     READY    0x005    4        5      none        
+2     2     READY    0x005    0        5      none        
+3     3     RUNNING  0x000    0        0      none        
+4     4     READY    0x000    0        0      none        
+
+vm16> go
+4 0 3 2 1 1 
+1 2 3 5 55 
+8 13 21 34 
+100 
+vm16> quit

@@ -1,0 +1,7 @@
+sched rr 5
+run longloop
+run iobound
+run iobound
+go
+stats
+quit

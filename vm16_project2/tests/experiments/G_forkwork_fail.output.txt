@@ -1,0 +1,144 @@
+[boot] VM-16: 4096 words, OS 0x000-0x0FF, 15 partitions of 256 words
+[boot] executing script file 'tests/experiments/G_forkwork_fail.script.txt'
+vm16> sched rr 5
+[os] scheduler set to Round Robin, quantum 5 instructions
+vm16> run forkwork_fail
+[t=0] P1.T1 NEW -> READY      (thread created)
+[os] P1 created (forkwork_fail), partition 1, BASE=0x100, main thread T1
+vm16> go
+[t=0] P1.T1 READY -> RUNNING
+[t=1] P2.T2 NEW -> READY      (forked from parent)
+[t=3] P3.T3 NEW -> READY      (forked from parent)
+[t=5] P1.T1 RUNNING -> READY      (quantum expired)
+[t=7] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=12] P2.T2 RUNNING -> READY      (quantum expired)
+[t=14] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[os] MEMFAULT: P3.T3 at PC=0x01B attempted illegal access to 0x100 (limit 0x100)
+[t=18] P3.T3 RUNNING -> EXIT      (memory fault)
+[t=20] P1.T1 READY -> RUNNING      (2 cycles switch overhead)
+-1 [t=24] P1.T1 RUNNING -> BLOCKED      (waiting for child)
+[t=26] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=31] P2.T2 RUNNING -> READY      (quantum expired)
+[t=31] P2.T2 READY -> RUNNING
+[t=36] P2.T2 RUNNING -> READY      (quantum expired)
+[t=36] P2.T2 READY -> RUNNING
+[t=41] P2.T2 RUNNING -> READY      (quantum expired)
+[t=41] P2.T2 READY -> RUNNING
+[t=46] P2.T2 RUNNING -> READY      (quantum expired)
+[t=46] P2.T2 READY -> RUNNING
+[t=51] P2.T2 RUNNING -> READY      (quantum expired)
+[t=51] P2.T2 READY -> RUNNING
+[t=56] P2.T2 RUNNING -> READY      (quantum expired)
+[t=56] P2.T2 READY -> RUNNING
+[t=61] P2.T2 RUNNING -> READY      (quantum expired)
+[t=61] P2.T2 READY -> RUNNING
+[t=66] P2.T2 RUNNING -> READY      (quantum expired)
+[t=66] P2.T2 READY -> RUNNING
+[t=71] P2.T2 RUNNING -> READY      (quantum expired)
+[t=71] P2.T2 READY -> RUNNING
+[t=76] P2.T2 RUNNING -> READY      (quantum expired)
+[t=76] P2.T2 READY -> RUNNING
+[t=81] P2.T2 RUNNING -> READY      (quantum expired)
+[t=81] P2.T2 READY -> RUNNING
+[t=86] P2.T2 RUNNING -> READY      (quantum expired)
+[t=86] P2.T2 READY -> RUNNING
+[t=91] P2.T2 RUNNING -> READY      (quantum expired)
+[t=91] P2.T2 READY -> RUNNING
+[t=96] P2.T2 RUNNING -> READY      (quantum expired)
+[t=96] P2.T2 READY -> RUNNING
+[t=101] P2.T2 RUNNING -> READY      (quantum expired)
+[t=101] P2.T2 READY -> RUNNING
+[t=106] P2.T2 RUNNING -> READY      (quantum expired)
+[t=106] P2.T2 READY -> RUNNING
+[t=111] P2.T2 RUNNING -> READY      (quantum expired)
+[t=111] P2.T2 READY -> RUNNING
+[t=116] P2.T2 RUNNING -> READY      (quantum expired)
+[t=116] P2.T2 READY -> RUNNING
+[t=121] P2.T2 RUNNING -> READY      (quantum expired)
+[t=121] P2.T2 READY -> RUNNING
+[t=126] P2.T2 RUNNING -> READY      (quantum expired)
+[t=126] P2.T2 READY -> RUNNING
+[t=131] P2.T2 RUNNING -> READY      (quantum expired)
+[t=131] P2.T2 READY -> RUNNING
+[t=136] P2.T2 RUNNING -> READY      (quantum expired)
+[t=136] P2.T2 READY -> RUNNING
+[t=141] P2.T2 RUNNING -> READY      (quantum expired)
+[t=141] P2.T2 READY -> RUNNING
+[t=146] P2.T2 RUNNING -> READY      (quantum expired)
+[t=146] P2.T2 READY -> RUNNING
+[t=151] P2.T2 RUNNING -> READY      (quantum expired)
+[t=151] P2.T2 READY -> RUNNING
+[t=156] P2.T2 RUNNING -> READY      (quantum expired)
+[t=156] P2.T2 READY -> RUNNING
+[t=161] P2.T2 RUNNING -> READY      (quantum expired)
+[t=161] P2.T2 READY -> RUNNING
+[t=166] P2.T2 RUNNING -> READY      (quantum expired)
+[t=166] P2.T2 READY -> RUNNING
+[t=171] P2.T2 RUNNING -> READY      (quantum expired)
+[t=171] P2.T2 READY -> RUNNING
+[t=176] P2.T2 RUNNING -> READY      (quantum expired)
+[t=176] P2.T2 READY -> RUNNING
+[t=181] P2.T2 RUNNING -> READY      (quantum expired)
+[t=181] P2.T2 READY -> RUNNING
+[t=186] P2.T2 RUNNING -> READY      (quantum expired)
+[t=186] P2.T2 READY -> RUNNING
+[t=191] P2.T2 RUNNING -> READY      (quantum expired)
+[t=191] P2.T2 READY -> RUNNING
+[t=196] P2.T2 RUNNING -> READY      (quantum expired)
+[t=196] P2.T2 READY -> RUNNING
+[t=201] P2.T2 RUNNING -> READY      (quantum expired)
+[t=201] P2.T2 READY -> RUNNING
+[t=206] P2.T2 RUNNING -> READY      (quantum expired)
+[t=206] P2.T2 READY -> RUNNING
+[t=211] P2.T2 RUNNING -> READY      (quantum expired)
+[t=211] P2.T2 READY -> RUNNING
+[t=216] P2.T2 RUNNING -> READY      (quantum expired)
+[t=216] P2.T2 READY -> RUNNING
+[t=221] P2.T2 RUNNING -> READY      (quantum expired)
+[t=221] P2.T2 READY -> RUNNING
+[t=226] P2.T2 RUNNING -> READY      (quantum expired)
+[t=226] P2.T2 READY -> RUNNING
+[t=231] P2.T2 RUNNING -> READY      (quantum expired)
+[t=231] P2.T2 READY -> RUNNING
+[t=236] P2.T2 RUNNING -> READY      (quantum expired)
+[t=236] P2.T2 READY -> RUNNING
+[t=241] P2.T2 RUNNING -> READY      (quantum expired)
+[t=241] P2.T2 READY -> RUNNING
+[t=246] P2.T2 RUNNING -> READY      (quantum expired)
+[t=246] P2.T2 READY -> RUNNING
+[t=251] P2.T2 RUNNING -> READY      (quantum expired)
+[t=251] P2.T2 READY -> RUNNING
+[t=256] P2.T2 RUNNING -> READY      (quantum expired)
+[t=256] P2.T2 READY -> RUNNING
+[t=261] P2.T2 RUNNING -> READY      (quantum expired)
+[t=261] P2.T2 READY -> RUNNING
+[t=263] P2.T2 RUNNING -> EXIT      (syscall exit)
+[t=263] P1.T1 BLOCKED -> READY      (child exited)
+[t=265] P1.T1 READY -> RUNNING      (2 cycles switch overhead)
+30 
+0 
+[t=270] P1.T1 RUNNING -> READY      (quantum expired)
+[t=270] P1.T1 READY -> RUNNING
+[t=271] P1.T1 RUNNING -> EXIT      (syscall exit)
+vm16> stats
+
+=== Scheduling Statistics ===
+Policy: Round Robin (quantum = 5 instructions)
+Total simulated cycles: 271
+User instructions:      261 (96.3%)
+Kernel overhead cycles: 10 (3.7%)
+Idle cycles:            0 (0.0%)
+Process switches:       5
+Thread switches:        0
+
+PID   NAME             EXIT   ARRIVAL  START    FINISH   CPU    WAITING  TURNAROUND  RESPONSE
+1     forkwork_fail    0      0        0        271      15     17       271         0       
+2     forkwork_fail_child 30     1        7        263      242    20       262         6       
+3     forkwork_fail_child -1     3        14       18       4      11       15          11      
+
+Average Turnaround Time: 182.67 cycles
+Average Waiting Time:    16.00 cycles
+Average Response Time:   5.67 cycles
+Throughput:              1.11 processes / 100 cycles
+
+vm16> quit

@@ -1,0 +1,4 @@
+[boot] memory 4096 words, timer every 20 instructions
+[boot] loaded 'illegal_memory' at partition 1 (BASE=0x100), switching to user mode
+[os] P1 created (illegal_memory), partition 1, BASE=0x100, main thread T1
+[os] MEMFAULT: P1.T1 at PC=0x001 attempted illegal access to 0x100 (limit 0x100)

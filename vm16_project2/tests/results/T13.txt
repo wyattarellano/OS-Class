@@ -1,0 +1,40 @@
+[boot] VM-16: 4096 words, OS 0x000-0x0FF, 15 partitions of 256 words
+[boot] executing script file 'tests/scripts/T13.txt'
+vm16> log off
+[os] transition logging OFF
+vm16> run illegal_output
+[os] P1 created (illegal_output), partition 1, BASE=0x100, main thread T1
+vm16> run illegal_memory
+[os] P2 created (illegal_memory), partition 2, BASE=0x200, main thread T2
+vm16> run illegal_opcode
+[os] P3 created (illegal_opcode), partition 3, BASE=0x300, main thread T3
+vm16> run fib
+[os] P4 created (fib), partition 4, BASE=0x400, main thread T4
+vm16> go
+[os] ILLEGAL instruction: P1.T1 at PC=0x001
+[os] MEMFAULT: P2.T2 at PC=0x001 attempted illegal access to 0x100 (limit 0x100)
+[os] ILLEGAL instruction: P3.T3 at PC=0x001
+0 1 1 2 3 5 8 13 21 34 
+vm16> stats
+
+=== Scheduling Statistics ===
+Policy: Round Robin (quantum = 5 instructions)
+Total simulated cycles: 149
+User instructions:      143 (96.0%)
+Kernel overhead cycles: 6 (4.0%)
+Idle cycles:            0 (0.0%)
+Process switches:       3
+Thread switches:        0
+
+PID   NAME             EXIT   ARRIVAL  START    FINISH   CPU    WAITING  TURNAROUND  RESPONSE
+1     illegal_output   -1     0        0        2        2      0        2           0       
+2     illegal_memory   -1     0        4        6        2      4        6           4       
+3     illegal_opcode   -1     0        8        10       2      8        10          8       
+4     fib              0      0        12       149      137    12       149         12      
+
+Average Turnaround Time: 41.75 cycles
+Average Waiting Time:    6.00 cycles
+Average Response Time:   6.00 cycles
+Throughput:              2.68 processes / 100 cycles
+
+vm16> quit

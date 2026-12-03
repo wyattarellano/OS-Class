@@ -1,0 +1,35 @@
+[boot] VM-16: 4096 words, OS 0x000-0x0FF, 15 partitions of 256 words
+[boot] executing script file 'tests/experiments/H_cpu_only_fcfs.script.txt'
+vm16> log off
+[os] transition logging OFF
+vm16> sched fcfs
+[os] scheduler set to FCFS
+vm16> run burst 186
+[os] P1 created (burst_186), partition 1, BASE=0x100, main thread T1
+vm16> run burst 186
+[os] P2 created (burst_186), partition 2, BASE=0x200, main thread T2
+vm16> run burst 186
+[os] P3 created (burst_186), partition 3, BASE=0x300, main thread T3
+vm16> go
+vm16> stats
+
+=== Scheduling Statistics ===
+Policy: FCFS
+Total simulated cycles: 562
+User instructions:      558 (99.3%)
+Kernel overhead cycles: 4 (0.7%)
+Idle cycles:            0 (0.0%)
+Process switches:       2
+Thread switches:        0
+
+PID   NAME             EXIT   ARRIVAL  START    FINISH   CPU    WAITING  TURNAROUND  RESPONSE
+1     burst_186        185    0        0        186      186    0        186         0       
+2     burst_186        185    0        188      374      186    188      374         188     
+3     burst_186        185    0        376      562      186    376      562         376     
+
+Average Turnaround Time: 374.00 cycles
+Average Waiting Time:    188.00 cycles
+Average Response Time:   188.00 cycles
+Throughput:              0.53 processes / 100 cycles
+
+vm16> quit

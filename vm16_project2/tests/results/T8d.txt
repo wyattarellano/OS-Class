@@ -1,0 +1,23 @@
+[boot] VM-16: 4096 words, OS 0x000-0x0FF, 15 partitions of 256 words
+[boot] executing script file 'tests/scripts/T8d.txt'
+vm16> log off
+[os] transition logging OFF
+vm16> sched fcfs
+[os] scheduler set to FCFS
+vm16> run forkfull
+[os] P1 created (forkfull), partition 1, BASE=0x100, main thread T1
+vm16> go
+-1 
+vm16> ps
+
+=== Process Table ===
+PID   PPID    STATE    PART   NAME         EXIT   CPU   
+
+=== Thread Table ===
+TID   PID   STATE    PC       AC       CPU    WAITING_FOR 
+
+vm16> run countdown
+[os] P16 created (countdown), partition 1, BASE=0x100, main thread T16
+vm16> go
+5 4 3 2 1 
+vm16> quit

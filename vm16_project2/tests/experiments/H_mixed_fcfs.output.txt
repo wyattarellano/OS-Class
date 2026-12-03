@@ -1,0 +1,63 @@
+[boot] VM-16: 4096 words, OS 0x000-0x0FF, 15 partitions of 256 words
+[boot] executing script file 'tests/experiments/H_mixed_fcfs.script.txt'
+vm16> sched fcfs
+[os] scheduler set to FCFS
+vm16> run longloop
+[t=0] P1.T1 NEW -> READY      (thread created)
+[os] P1 created (longloop), partition 1, BASE=0x100, main thread T1
+vm16> run iobound
+[t=0] P2.T2 NEW -> READY      (thread created)
+[os] P2 created (iobound), partition 2, BASE=0x200, main thread T2
+vm16> run iobound
+[t=0] P3.T3 NEW -> READY      (thread created)
+[os] P3 created (iobound), partition 3, BASE=0x300, main thread T3
+vm16> go
+[t=0] P1.T1 READY -> RUNNING
+100 
+[t=506] P1.T1 RUNNING -> EXIT      (syscall exit)
+[t=508] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+3 [t=511] P2.T2 RUNNING -> BLOCKED      (I/O request)
+[t=513] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+3 [t=516] P3.T3 RUNNING -> BLOCKED      (I/O request)
+[t=526] P2.T2 BLOCKED -> READY      (I/O completed)
+[t=528] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+2 [t=536] P2.T2 RUNNING -> BLOCKED      (I/O request)
+[t=541] P3.T3 BLOCKED -> READY      (I/O completed)
+[t=543] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+2 [t=551] P3.T3 RUNNING -> BLOCKED      (I/O request)
+[t=556] P2.T2 BLOCKED -> READY      (I/O completed)
+[t=558] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+1 [t=566] P2.T2 RUNNING -> BLOCKED      (I/O request)
+[t=571] P3.T3 BLOCKED -> READY      (I/O completed)
+[t=573] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+1 [t=581] P3.T3 RUNNING -> BLOCKED      (I/O request)
+[t=586] P2.T2 BLOCKED -> READY      (I/O completed)
+[t=588] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+
+[t=595] P2.T2 RUNNING -> EXIT      (syscall exit)
+[t=601] P3.T3 BLOCKED -> READY      (I/O completed)
+[t=603] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+
+[t=610] P3.T3 RUNNING -> EXIT      (syscall exit)
+vm16> stats
+
+=== Scheduling Statistics ===
+Policy: FCFS
+Total simulated cycles: 610
+User instructions:      558 (91.5%)
+Kernel overhead cycles: 16 (2.6%)
+Idle cycles:            36 (5.9%)
+Process switches:       8
+Thread switches:        0
+
+PID   NAME             EXIT   ARRIVAL  START    FINISH   CPU    WAITING  TURNAROUND  RESPONSE
+1     longloop         100    0        0        506      506    0        506         0       
+2     iobound          0      0        508      595      26     514      595         508     
+3     iobound          0      0        513      610      26     519      610         513     
+
+Average Turnaround Time: 570.33 cycles
+Average Waiting Time:    344.33 cycles
+Average Response Time:   340.33 cycles
+Throughput:              0.49 processes / 100 cycles
+
+vm16> quit

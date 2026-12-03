@@ -1,0 +1,7 @@
+log off
+sched rr 2
+run acc_up
+run acc_down
+go
+stats
+quit

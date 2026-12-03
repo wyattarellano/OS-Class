@@ -1,0 +1,6 @@
+log off
+run threaddemo
+step 12
+ps
+go
+quit

@@ -1,0 +1,11 @@
+log off
+sched rr 5
+set switch_proc 0
+set switch_thread 0
+run burst 30
+run burst 12
+run burst 20
+at 5 run burst 8
+go
+stats
+quit

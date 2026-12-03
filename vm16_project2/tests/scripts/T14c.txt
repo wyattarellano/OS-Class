@@ -1,0 +1,21 @@
+log off
+run burst 5
+run burst 5
+run burst 5
+run burst 5
+run burst 5
+run burst 5
+run burst 5
+run burst 5
+run burst 5
+run burst 5
+run burst 5
+run burst 5
+run burst 5
+run burst 5
+run burst 5
+run burst 5
+go
+run countdown
+go
+quit

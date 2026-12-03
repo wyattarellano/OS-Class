@@ -1,0 +1,5 @@
+[boot] memory 4096 words, timer every 20 instructions
+[boot] loaded 'countdown' at partition 1 (BASE=0x100), switching to user mode
+[os] P1 created (countdown), partition 1, BASE=0x100, main thread T1
+5 4 3 2 1 
+[os] program exited: 33 instructions, 1 timer interrupt, 7 system calls

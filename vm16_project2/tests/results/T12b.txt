@@ -1,0 +1,34 @@
+[boot] VM-16: 4096 words, OS 0x000-0x0FF, 15 partitions of 256 words
+[boot] executing script file 'tests/scripts/T12b.txt'
+vm16> log off
+[os] transition logging OFF
+vm16> run sleeper
+[os] P1 created (sleeper), partition 1, BASE=0x100, main thread T1
+vm16> go
+3 
+vm16> at 200 run countdown
+[os] scheduled 'run countdown' at t=200
+vm16> go
+[os] P2 created (countdown), partition 1, BASE=0x100, main thread T2
+5 4 3 2 1 
+vm16> stats
+
+=== Scheduling Statistics ===
+Policy: Round Robin (quantum = 5 instructions)
+Total simulated cycles: 236
+User instructions:      40 (16.9%)
+Kernel overhead cycles: 2 (0.8%)
+Idle cycles:            194 (82.2%)
+Process switches:       1
+Thread switches:        0
+
+PID   NAME             EXIT   ARRIVAL  START    FINISH   CPU    WAITING  TURNAROUND  RESPONSE
+1     sleeper          0      0        0        17       7      0        17          0       
+2     countdown        0      200      203      236      33     3        36          3       
+
+Average Turnaround Time: 26.50 cycles
+Average Waiting Time:    1.50 cycles
+Average Response Time:   1.50 cycles
+Throughput:              0.85 processes / 100 cycles
+
+vm16> quit

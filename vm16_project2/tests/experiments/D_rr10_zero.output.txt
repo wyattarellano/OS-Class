@@ -1,0 +1,43 @@
+[boot] VM-16: 4096 words, OS 0x000-0x0FF, 15 partitions of 256 words
+[boot] executing script file 'tests/experiments/D_rr10_zero.script.txt'
+vm16> log off
+[os] transition logging OFF
+vm16> sched rr 10
+[os] scheduler set to Round Robin, quantum 10 instructions
+vm16> set switch_proc 0
+[os] process switch overhead set to 0 cycles
+vm16> set switch_thread 0
+[os] thread switch overhead set to 0 cycles
+vm16> run burst 30
+[os] P1 created (burst_30), partition 1, BASE=0x100, main thread T1
+vm16> run burst 12
+[os] P2 created (burst_12), partition 2, BASE=0x200, main thread T2
+vm16> run burst 20
+[os] P3 created (burst_20), partition 3, BASE=0x300, main thread T3
+vm16> at 5 run burst 8
+[os] scheduled 'run burst 8' at t=5
+vm16> go
+[os] P4 created (burst_8), partition 4, BASE=0x400, main thread T4
+vm16> stats
+
+=== Scheduling Statistics ===
+Policy: Round Robin (quantum = 10 instructions)
+Total simulated cycles: 70
+User instructions:      70 (100.0%)
+Kernel overhead cycles: 0 (0.0%)
+Idle cycles:            0 (0.0%)
+Process switches:       7
+Thread switches:        0
+
+PID   NAME             EXIT   ARRIVAL  START    FINISH   CPU    WAITING  TURNAROUND  RESPONSE
+1     burst_30         29     0        0        70       30     40       70          0       
+2     burst_12         11     0        10       50       12     38       50          10      
+3     burst_20         19     0        20       60       20     40       60          20      
+4     burst_8          7      5        30       38       8      25       33          25      
+
+Average Turnaround Time: 53.25 cycles
+Average Waiting Time:    35.75 cycles
+Average Response Time:   13.75 cycles
+Throughput:              5.71 processes / 100 cycles
+
+vm16> quit

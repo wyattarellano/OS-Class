@@ -1,0 +1,7 @@
+sched fcfs
+run longloop
+run iobound
+run iobound
+go
+stats
+quit

@@ -1,0 +1,35 @@
+[boot] VM-16: 4096 words, OS 0x000-0x0FF, 15 partitions of 256 words
+[boot] executing script file 'tests/experiments/H_cpu_only_rr5.script.txt'
+vm16> log off
+[os] transition logging OFF
+vm16> sched rr 5
+[os] scheduler set to Round Robin, quantum 5 instructions
+vm16> run burst 186
+[os] P1 created (burst_186), partition 1, BASE=0x100, main thread T1
+vm16> run burst 186
+[os] P2 created (burst_186), partition 2, BASE=0x200, main thread T2
+vm16> run burst 186
+[os] P3 created (burst_186), partition 3, BASE=0x300, main thread T3
+vm16> go
+vm16> stats
+
+=== Scheduling Statistics ===
+Policy: Round Robin (quantum = 5 instructions)
+Total simulated cycles: 784
+User instructions:      558 (71.2%)
+Kernel overhead cycles: 226 (28.8%)
+Idle cycles:            0 (0.0%)
+Process switches:       113
+Thread switches:        0
+
+PID   NAME             EXIT   ARRIVAL  START    FINISH   CPU    WAITING  TURNAROUND  RESPONSE
+1     burst_186        185    0        0        778      186    592      778         0       
+2     burst_186        185    0        7        781      186    595      781         7       
+3     burst_186        185    0        14       784      186    598      784         14      
+
+Average Turnaround Time: 781.00 cycles
+Average Waiting Time:    595.00 cycles
+Average Response Time:   7.00 cycles
+Throughput:              0.38 processes / 100 cycles
+
+vm16> quit

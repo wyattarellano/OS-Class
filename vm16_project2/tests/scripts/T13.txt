@@ -1,0 +1,8 @@
+log off
+run illegal_output
+run illegal_memory
+run illegal_opcode
+run fib
+go
+stats
+quit

@@ -1,0 +1,6 @@
+log off
+run forkdemo
+go
+run waitdemo
+go
+quit

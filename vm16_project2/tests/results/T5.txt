@@ -1,0 +1,34 @@
+[boot] VM-16: 4096 words, OS 0x000-0x0FF, 15 partitions of 256 words
+[boot] executing script file 'tests/scripts/T5.txt'
+vm16> log off
+[os] transition logging OFF
+vm16> sched rr 2
+[os] scheduler set to Round Robin, quantum 2 instructions
+vm16> run acc_up
+[os] P1 created (acc_up), partition 1, BASE=0x100, main thread T1
+vm16> run acc_down
+[os] P2 created (acc_down), partition 2, BASE=0x200, main thread T2
+vm16> go
+350 
+550 
+vm16> stats
+
+=== Scheduling Statistics ===
+Policy: Round Robin (quantum = 2 instructions)
+Total simulated cycles: 2012
+User instructions:      1006 (50.0%)
+Kernel overhead cycles: 1006 (50.0%)
+Idle cycles:            0 (0.0%)
+Process switches:       503
+Thread switches:        0
+
+PID   NAME             EXIT   ARRIVAL  START    FINISH   CPU    WAITING  TURNAROUND  RESPONSE
+1     acc_up           350    0        0        2009     503    1506     2009        0       
+2     acc_down         550    0        4        2012     503    1509     2012        4       
+
+Average Turnaround Time: 2010.50 cycles
+Average Waiting Time:    1507.50 cycles
+Average Response Time:   2.00 cycles
+Throughput:              0.10 processes / 100 cycles
+
+vm16> quit

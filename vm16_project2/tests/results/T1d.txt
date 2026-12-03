@@ -1,0 +1,5 @@
+[boot] memory 4096 words, timer every 20 instructions
+[boot] loaded 'longloop' at partition 1 (BASE=0x100), switching to user mode
+[os] P1 created (longloop), partition 1, BASE=0x100, main thread T1
+100 
+[os] program exited: 506 instructions, 25 timer interrupts, 3 system calls

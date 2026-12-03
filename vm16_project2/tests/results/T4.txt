@@ -1,0 +1,46 @@
+[boot] VM-16: 4096 words, OS 0x000-0x0FF, 15 partitions of 256 words
+[boot] executing script file 'tests/scripts/T4.txt'
+vm16> sched rr 5
+[os] scheduler set to Round Robin, quantum 5 instructions
+vm16> set switch_proc 2
+[os] process switch overhead set to 2 cycles
+vm16> run burst 12
+[t=0] P1.T1 NEW -> READY      (thread created)
+[os] P1 created (burst_12), partition 1, BASE=0x100, main thread T1
+vm16> run burst 12
+[t=0] P2.T2 NEW -> READY      (thread created)
+[os] P2 created (burst_12), partition 2, BASE=0x200, main thread T2
+vm16> go
+[t=0] P1.T1 READY -> RUNNING
+[t=5] P1.T1 RUNNING -> READY      (quantum expired)
+[t=7] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=12] P2.T2 RUNNING -> READY      (quantum expired)
+[t=14] P1.T1 READY -> RUNNING      (2 cycles switch overhead)
+[t=19] P1.T1 RUNNING -> READY      (quantum expired)
+[t=21] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=26] P2.T2 RUNNING -> READY      (quantum expired)
+[t=28] P1.T1 READY -> RUNNING      (2 cycles switch overhead)
+[t=30] P1.T1 RUNNING -> EXIT      (syscall exit)
+[t=32] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=34] P2.T2 RUNNING -> EXIT      (syscall exit)
+vm16> stats
+
+=== Scheduling Statistics ===
+Policy: Round Robin (quantum = 5 instructions)
+Total simulated cycles: 34
+User instructions:      24 (70.6%)
+Kernel overhead cycles: 10 (29.4%)
+Idle cycles:            0 (0.0%)
+Process switches:       5
+Thread switches:        0
+
+PID   NAME             EXIT   ARRIVAL  START    FINISH   CPU    WAITING  TURNAROUND  RESPONSE
+1     burst_12         11     0        0        30       12     18       30          0       
+2     burst_12         11     0        7        34       12     22       34          7       
+
+Average Turnaround Time: 32.00 cycles
+Average Waiting Time:    20.00 cycles
+Average Response Time:   3.50 cycles
+Throughput:              5.88 processes / 100 cycles
+
+vm16> quit

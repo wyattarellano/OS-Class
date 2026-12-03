@@ -1,0 +1,39 @@
+[boot] VM-16: 4096 words, OS 0x000-0x0FF, 15 partitions of 256 words
+[boot] executing script file 'tests/experiments/G_threadwork_fail.script.txt'
+vm16> sched rr 5
+[os] scheduler set to Round Robin, quantum 5 instructions
+vm16> run threadwork_fail
+[t=0] P1.T1 NEW -> READY      (thread created)
+[os] P1 created (threadwork_fail), partition 1, BASE=0x100, main thread T1
+vm16> go
+[t=0] P1.T1 READY -> RUNNING
+[t=2] P1.T2 NEW -> READY      (thread created)
+[t=5] P1.T3 NEW -> READY      (thread created)
+[t=5] P1.T1 RUNNING -> READY      (quantum expired)
+[t=6] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=11] P1.T2 RUNNING -> READY      (quantum expired)
+[t=12] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[os] MEMFAULT: P1.T3 at PC=0x01C attempted illegal access to 0x100 (limit 0x100)
+[t=15] P1.T1 READY -> EXIT      (memory fault)
+[t=15] P1.T2 READY -> EXIT      (memory fault)
+[t=15] P1.T3 RUNNING -> EXIT      (memory fault)
+vm16> stats
+
+=== Scheduling Statistics ===
+Policy: Round Robin (quantum = 5 instructions)
+Total simulated cycles: 15
+User instructions:      13 (86.7%)
+Kernel overhead cycles: 2 (13.3%)
+Idle cycles:            0 (0.0%)
+Process switches:       0
+Thread switches:        2
+
+PID   NAME             EXIT   ARRIVAL  START    FINISH   CPU    WAITING  TURNAROUND  RESPONSE
+1     threadwork_fail  -1     0        0        15       13     2        15          0       
+
+Average Turnaround Time: 15.00 cycles
+Average Waiting Time:    2.00 cycles
+Average Response Time:   0.00 cycles
+Throughput:              6.67 processes / 100 cycles
+
+vm16> quit

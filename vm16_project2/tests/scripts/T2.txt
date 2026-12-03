@@ -1,0 +1,9 @@
+log off
+run countdown
+run sum
+run fib
+run longloop
+step 10
+ps
+go
+quit

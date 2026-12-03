@@ -1,0 +1,50 @@
+[boot] VM-16: 4096 words, OS 0x000-0x0FF, 15 partitions of 256 words
+[boot] executing script file 'tests/scripts/T1j.txt'
+vm16> log off
+[os] transition logging OFF
+vm16> sched fcfs
+[os] scheduler set to FCFS
+vm16> run countdown
+[os] P1 created (countdown), partition 1, BASE=0x100, main thread T1
+vm16> run sum
+[os] P2 created (sum), partition 2, BASE=0x200, main thread T2
+vm16> run fib
+[os] P3 created (fib), partition 3, BASE=0x300, main thread T3
+vm16> run longloop
+[os] P4 created (longloop), partition 4, BASE=0x400, main thread T4
+vm16> run illegal_output
+[os] P5 created (illegal_output), partition 5, BASE=0x500, main thread T5
+vm16> run illegal_memory
+[os] P6 created (illegal_memory), partition 6, BASE=0x600, main thread T6
+vm16> go
+5 4 3 2 1 
+55 
+0 1 1 2 3 5 8 13 21 34 
+100 
+[os] ILLEGAL instruction: P5.T5 at PC=0x001
+[os] MEMFAULT: P6.T6 at PC=0x001 attempted illegal access to 0x100 (limit 0x100)
+vm16> stats
+
+=== Scheduling Statistics ===
+Policy: FCFS
+Total simulated cycles: 777
+User instructions:      767 (98.7%)
+Kernel overhead cycles: 10 (1.3%)
+Idle cycles:            0 (0.0%)
+Process switches:       5
+Thread switches:        0
+
+PID   NAME             EXIT   ARRIVAL  START    FINISH   CPU    WAITING  TURNAROUND  RESPONSE
+1     countdown        0      0        0        33       33     0        33          0       
+2     sum              55     0        35       122      87     35       122         35      
+3     fib              0      0        124      261      137    124      261         124     
+4     longloop         100    0        263      769      506    263      769         263     
+5     illegal_output   -1     0        771      773      2      771      773         771     
+6     illegal_memory   -1     0        775      777      2      775      777         775     
+
+Average Turnaround Time: 455.83 cycles
+Average Waiting Time:    328.00 cycles
+Average Response Time:   328.00 cycles
+Throughput:              0.77 processes / 100 cycles
+
+vm16> quit

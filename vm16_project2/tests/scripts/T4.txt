@@ -1,0 +1,7 @@
+sched rr 5
+set switch_proc 2
+run burst 12
+run burst 12
+go
+stats
+quit

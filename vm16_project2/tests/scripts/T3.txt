@@ -1,0 +1,5 @@
+sched rr 2
+run iobound
+run burst 12
+go
+quit

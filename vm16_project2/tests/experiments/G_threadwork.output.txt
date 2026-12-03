@@ -1,0 +1,202 @@
+[boot] VM-16: 4096 words, OS 0x000-0x0FF, 15 partitions of 256 words
+[boot] executing script file 'tests/experiments/G_threadwork.script.txt'
+vm16> sched rr 5
+[os] scheduler set to Round Robin, quantum 5 instructions
+vm16> run threadwork
+[t=0] P1.T1 NEW -> READY      (thread created)
+[os] P1 created (threadwork), partition 1, BASE=0x100, main thread T1
+vm16> go
+[t=0] P1.T1 READY -> RUNNING
+[t=2] P1.T2 NEW -> READY      (thread created)
+[t=5] P1.T3 NEW -> READY      (thread created)
+[t=5] P1.T1 RUNNING -> READY      (quantum expired)
+[t=6] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=11] P1.T2 RUNNING -> READY      (quantum expired)
+[t=12] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=17] P1.T3 RUNNING -> READY      (quantum expired)
+[t=18] P1.T1 READY -> RUNNING      (1 cycles switch overhead)
+[t=21] P1.T1 RUNNING -> BLOCKED      (joining thread)
+[t=22] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=27] P1.T2 RUNNING -> READY      (quantum expired)
+[t=28] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=33] P1.T3 RUNNING -> READY      (quantum expired)
+[t=34] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=39] P1.T2 RUNNING -> READY      (quantum expired)
+[t=40] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=45] P1.T3 RUNNING -> READY      (quantum expired)
+[t=46] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=51] P1.T2 RUNNING -> READY      (quantum expired)
+[t=52] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=57] P1.T3 RUNNING -> READY      (quantum expired)
+[t=58] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=63] P1.T2 RUNNING -> READY      (quantum expired)
+[t=64] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=69] P1.T3 RUNNING -> READY      (quantum expired)
+[t=70] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=75] P1.T2 RUNNING -> READY      (quantum expired)
+[t=76] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=81] P1.T3 RUNNING -> READY      (quantum expired)
+[t=82] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=87] P1.T2 RUNNING -> READY      (quantum expired)
+[t=88] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=93] P1.T3 RUNNING -> READY      (quantum expired)
+[t=94] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=99] P1.T2 RUNNING -> READY      (quantum expired)
+[t=100] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=105] P1.T3 RUNNING -> READY      (quantum expired)
+[t=106] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=111] P1.T2 RUNNING -> READY      (quantum expired)
+[t=112] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=117] P1.T3 RUNNING -> READY      (quantum expired)
+[t=118] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=123] P1.T2 RUNNING -> READY      (quantum expired)
+[t=124] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=129] P1.T3 RUNNING -> READY      (quantum expired)
+[t=130] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=135] P1.T2 RUNNING -> READY      (quantum expired)
+[t=136] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=141] P1.T3 RUNNING -> READY      (quantum expired)
+[t=142] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=147] P1.T2 RUNNING -> READY      (quantum expired)
+[t=148] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=153] P1.T3 RUNNING -> READY      (quantum expired)
+[t=154] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=159] P1.T2 RUNNING -> READY      (quantum expired)
+[t=160] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=165] P1.T3 RUNNING -> READY      (quantum expired)
+[t=166] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=171] P1.T2 RUNNING -> READY      (quantum expired)
+[t=172] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=177] P1.T3 RUNNING -> READY      (quantum expired)
+[t=178] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=183] P1.T2 RUNNING -> READY      (quantum expired)
+[t=184] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=189] P1.T3 RUNNING -> READY      (quantum expired)
+[t=190] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=195] P1.T2 RUNNING -> READY      (quantum expired)
+[t=196] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=201] P1.T3 RUNNING -> READY      (quantum expired)
+[t=202] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=207] P1.T2 RUNNING -> READY      (quantum expired)
+[t=208] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=213] P1.T3 RUNNING -> READY      (quantum expired)
+[t=214] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=219] P1.T2 RUNNING -> READY      (quantum expired)
+[t=220] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=225] P1.T3 RUNNING -> READY      (quantum expired)
+[t=226] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=231] P1.T2 RUNNING -> READY      (quantum expired)
+[t=232] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=237] P1.T3 RUNNING -> READY      (quantum expired)
+[t=238] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=243] P1.T2 RUNNING -> READY      (quantum expired)
+[t=244] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=249] P1.T3 RUNNING -> READY      (quantum expired)
+[t=250] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=255] P1.T2 RUNNING -> READY      (quantum expired)
+[t=256] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=261] P1.T3 RUNNING -> READY      (quantum expired)
+[t=262] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=267] P1.T2 RUNNING -> READY      (quantum expired)
+[t=268] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=273] P1.T3 RUNNING -> READY      (quantum expired)
+[t=274] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=279] P1.T2 RUNNING -> READY      (quantum expired)
+[t=280] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=285] P1.T3 RUNNING -> READY      (quantum expired)
+[t=286] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=291] P1.T2 RUNNING -> READY      (quantum expired)
+[t=292] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=297] P1.T3 RUNNING -> READY      (quantum expired)
+[t=298] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=303] P1.T2 RUNNING -> READY      (quantum expired)
+[t=304] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=309] P1.T3 RUNNING -> READY      (quantum expired)
+[t=310] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=315] P1.T2 RUNNING -> READY      (quantum expired)
+[t=316] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=321] P1.T3 RUNNING -> READY      (quantum expired)
+[t=322] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=327] P1.T2 RUNNING -> READY      (quantum expired)
+[t=328] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=333] P1.T3 RUNNING -> READY      (quantum expired)
+[t=334] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=339] P1.T2 RUNNING -> READY      (quantum expired)
+[t=340] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=345] P1.T3 RUNNING -> READY      (quantum expired)
+[t=346] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=351] P1.T2 RUNNING -> READY      (quantum expired)
+[t=352] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=357] P1.T3 RUNNING -> READY      (quantum expired)
+[t=358] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=363] P1.T2 RUNNING -> READY      (quantum expired)
+[t=364] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=369] P1.T3 RUNNING -> READY      (quantum expired)
+[t=370] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=375] P1.T2 RUNNING -> READY      (quantum expired)
+[t=376] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=381] P1.T3 RUNNING -> READY      (quantum expired)
+[t=382] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=387] P1.T2 RUNNING -> READY      (quantum expired)
+[t=388] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=393] P1.T3 RUNNING -> READY      (quantum expired)
+[t=394] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=399] P1.T2 RUNNING -> READY      (quantum expired)
+[t=400] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=402] P1.T3 RUNNING -> EXIT      (thread exit syscall)
+[t=403] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=408] P1.T2 RUNNING -> READY      (quantum expired)
+[t=408] P1.T2 READY -> RUNNING
+[t=413] P1.T2 RUNNING -> READY      (quantum expired)
+[t=413] P1.T2 READY -> RUNNING
+[t=418] P1.T2 RUNNING -> READY      (quantum expired)
+[t=418] P1.T2 READY -> RUNNING
+[t=423] P1.T2 RUNNING -> READY      (quantum expired)
+[t=423] P1.T2 READY -> RUNNING
+[t=428] P1.T2 RUNNING -> READY      (quantum expired)
+[t=428] P1.T2 READY -> RUNNING
+[t=433] P1.T2 RUNNING -> READY      (quantum expired)
+[t=433] P1.T2 READY -> RUNNING
+[t=438] P1.T2 RUNNING -> READY      (quantum expired)
+[t=438] P1.T2 READY -> RUNNING
+[t=443] P1.T2 RUNNING -> READY      (quantum expired)
+[t=443] P1.T2 READY -> RUNNING
+[t=448] P1.T2 RUNNING -> READY      (quantum expired)
+[t=448] P1.T2 READY -> RUNNING
+[t=453] P1.T2 RUNNING -> READY      (quantum expired)
+[t=453] P1.T2 READY -> RUNNING
+[t=458] P1.T2 RUNNING -> READY      (quantum expired)
+[t=458] P1.T2 READY -> RUNNING
+[t=463] P1.T2 RUNNING -> READY      (quantum expired)
+[t=463] P1.T2 READY -> RUNNING
+[t=468] P1.T2 RUNNING -> READY      (quantum expired)
+[t=468] P1.T2 READY -> RUNNING
+[t=473] P1.T2 RUNNING -> READY      (quantum expired)
+[t=473] P1.T2 READY -> RUNNING
+[t=478] P1.T2 RUNNING -> EXIT      (thread exit syscall)
+[t=478] P1.T1 BLOCKED -> READY      (joined thread exited)
+[t=479] P1.T1 READY -> RUNNING      (1 cycles switch overhead)
+30 [t=484] P1.T1 RUNNING -> READY      (quantum expired)
+[t=484] P1.T1 READY -> RUNNING
+20 
+[t=488] P1.T1 RUNNING -> EXIT      (syscall exit)
+vm16> stats
+
+=== Scheduling Statistics ===
+Policy: Round Robin (quantum = 5 instructions)
+Total simulated cycles: 488
+User instructions:      419 (85.9%)
+Kernel overhead cycles: 69 (14.1%)
+Idle cycles:            0 (0.0%)
+Process switches:       0
+Thread switches:        69
+
+PID   NAME             EXIT   ARRIVAL  START    FINISH   CPU    WAITING  TURNAROUND  RESPONSE
+1     threadwork       0      0        0        488      419    69       488         0       
+
+Average Turnaround Time: 488.00 cycles
+Average Waiting Time:    69.00 cycles
+Average Response Time:   0.00 cycles
+Throughput:              0.20 processes / 100 cycles
+
+vm16> quit

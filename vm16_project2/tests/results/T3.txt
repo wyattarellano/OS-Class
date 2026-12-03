@@ -1,0 +1,56 @@
+[boot] VM-16: 4096 words, OS 0x000-0x0FF, 15 partitions of 256 words
+[boot] executing script file 'tests/scripts/T3.txt'
+vm16> sched rr 2
+[os] scheduler set to Round Robin, quantum 2 instructions
+vm16> run iobound
+[t=0] P1.T1 NEW -> READY      (thread created)
+[os] P1 created (iobound), partition 1, BASE=0x100, main thread T1
+vm16> run burst 12
+[t=0] P2.T2 NEW -> READY      (thread created)
+[os] P2 created (burst_12), partition 2, BASE=0x200, main thread T2
+vm16> go
+[t=0] P1.T1 READY -> RUNNING
+3 [t=2] P1.T1 RUNNING -> READY      (quantum expired)
+[t=4] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=6] P2.T2 RUNNING -> READY      (quantum expired)
+[t=8] P1.T1 READY -> RUNNING      (2 cycles switch overhead)
+[t=9] P1.T1 RUNNING -> BLOCKED      (I/O request)
+[t=11] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=13] P2.T2 RUNNING -> READY      (quantum expired)
+[t=13] P2.T2 READY -> RUNNING
+[t=15] P2.T2 RUNNING -> READY      (quantum expired)
+[t=15] P2.T2 READY -> RUNNING
+[t=17] P2.T2 RUNNING -> READY      (quantum expired)
+[t=17] P2.T2 READY -> RUNNING
+[t=19] P2.T2 RUNNING -> READY      (quantum expired)
+[t=19] P2.T2 READY -> RUNNING
+[t=21] P2.T2 RUNNING -> EXIT      (syscall exit)
+[t=24] P1.T1 BLOCKED -> READY      (I/O completed)
+[t=26] P1.T1 READY -> RUNNING      (2 cycles switch overhead)
+[t=28] P1.T1 RUNNING -> READY      (quantum expired)
+[t=28] P1.T1 READY -> RUNNING
+[t=30] P1.T1 RUNNING -> READY      (quantum expired)
+[t=30] P1.T1 READY -> RUNNING
+[t=32] P1.T1 RUNNING -> READY      (quantum expired)
+[t=32] P1.T1 READY -> RUNNING
+2 [t=34] P1.T1 RUNNING -> BLOCKED      (I/O request)
+[t=49] P1.T1 BLOCKED -> READY      (I/O completed)
+[t=49] P1.T1 READY -> RUNNING
+[t=51] P1.T1 RUNNING -> READY      (quantum expired)
+[t=51] P1.T1 READY -> RUNNING
+[t=53] P1.T1 RUNNING -> READY      (quantum expired)
+[t=53] P1.T1 READY -> RUNNING
+[t=55] P1.T1 RUNNING -> READY      (quantum expired)
+[t=55] P1.T1 READY -> RUNNING
+1 [t=57] P1.T1 RUNNING -> BLOCKED      (I/O request)
+[t=72] P1.T1 BLOCKED -> READY      (I/O completed)
+[t=72] P1.T1 READY -> RUNNING
+[t=74] P1.T1 RUNNING -> READY      (quantum expired)
+[t=74] P1.T1 READY -> RUNNING
+[t=76] P1.T1 RUNNING -> READY      (quantum expired)
+[t=76] P1.T1 READY -> RUNNING
+
+[t=78] P1.T1 RUNNING -> READY      (quantum expired)
+[t=78] P1.T1 READY -> RUNNING
+[t=79] P1.T1 RUNNING -> EXIT      (syscall exit)
+vm16> quit

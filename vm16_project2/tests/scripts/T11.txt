@@ -1,0 +1,3 @@
+run threaddemo
+go
+quit

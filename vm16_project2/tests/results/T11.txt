@@ -1,0 +1,109 @@
+[boot] VM-16: 4096 words, OS 0x000-0x0FF, 15 partitions of 256 words
+[boot] executing script file 'tests/scripts/T11.txt'
+vm16> run threaddemo
+[t=0] P1.T1 NEW -> READY      (thread created)
+[os] P1 created (threaddemo), partition 1, BASE=0x100, main thread T1
+vm16> go
+[t=0] P1.T1 READY -> RUNNING
+[t=2] P1.T2 NEW -> READY      (thread created)
+[t=5] P1.T3 NEW -> READY      (thread created)
+[t=5] P1.T1 RUNNING -> READY      (quantum expired)
+[t=6] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+0 
+[t=11] P1.T2 RUNNING -> READY      (quantum expired)
+[t=12] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+[t=13] P1.T3 RUNNING -> BLOCKED      (I/O request)
+[t=14] P1.T1 READY -> RUNNING      (1 cycles switch overhead)
+[t=19] P1.T1 RUNNING -> READY      (quantum expired)
+[t=20] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+0 [t=25] P1.T2 RUNNING -> READY      (quantum expired)
+[t=26] P1.T1 READY -> RUNNING      (1 cycles switch overhead)
+[t=28] P1.T3 BLOCKED -> READY      (I/O completed)
+[t=31] P1.T1 RUNNING -> READY      (quantum expired)
+[t=32] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+
+[t=37] P1.T2 RUNNING -> READY      (quantum expired)
+[t=38] P1.T3 READY -> RUNNING      (1 cycles switch overhead)
+777 
+[t=42] P1.T3 RUNNING -> EXIT      (thread exit syscall)
+[t=43] P1.T1 READY -> RUNNING      (1 cycles switch overhead)
+[t=48] P1.T1 RUNNING -> READY      (quantum expired)
+[t=49] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+20 
+[t=54] P1.T2 RUNNING -> READY      (quantum expired)
+[t=55] P1.T1 READY -> RUNNING      (1 cycles switch overhead)
+[t=60] P1.T1 RUNNING -> READY      (quantum expired)
+[t=61] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=66] P1.T2 RUNNING -> READY      (quantum expired)
+[t=67] P1.T1 READY -> RUNNING      (1 cycles switch overhead)
+[t=72] P1.T1 RUNNING -> READY      (quantum expired)
+[t=73] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+20 
+[t=78] P1.T2 RUNNING -> READY      (quantum expired)
+[t=79] P1.T1 READY -> RUNNING      (1 cycles switch overhead)
+[t=84] P1.T1 RUNNING -> READY      (quantum expired)
+[t=85] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+40 
+[t=90] P1.T2 RUNNING -> READY      (quantum expired)
+[t=91] P1.T1 READY -> RUNNING      (1 cycles switch overhead)
+[t=96] P1.T1 RUNNING -> READY      (quantum expired)
+[t=97] P1.T2 READY -> RUNNING      (1 cycles switch overhead)
+[t=102] P1.T2 RUNNING -> EXIT      (thread exit syscall)
+[t=103] P1.T1 READY -> RUNNING      (1 cycles switch overhead)
+[t=108] P1.T1 RUNNING -> READY      (quantum expired)
+[t=108] P1.T1 READY -> RUNNING
+[t=113] P1.T1 RUNNING -> READY      (quantum expired)
+[t=113] P1.T1 READY -> RUNNING
+[t=118] P1.T1 RUNNING -> READY      (quantum expired)
+[t=118] P1.T1 READY -> RUNNING
+[t=123] P1.T1 RUNNING -> READY      (quantum expired)
+[t=123] P1.T1 READY -> RUNNING
+[t=128] P1.T1 RUNNING -> READY      (quantum expired)
+[t=128] P1.T1 READY -> RUNNING
+[t=133] P1.T1 RUNNING -> READY      (quantum expired)
+[t=133] P1.T1 READY -> RUNNING
+[t=138] P1.T1 RUNNING -> READY      (quantum expired)
+[t=138] P1.T1 READY -> RUNNING
+[t=143] P1.T1 RUNNING -> READY      (quantum expired)
+[t=143] P1.T1 READY -> RUNNING
+[t=148] P1.T1 RUNNING -> READY      (quantum expired)
+[t=148] P1.T1 READY -> RUNNING
+[t=153] P1.T1 RUNNING -> READY      (quantum expired)
+[t=153] P1.T1 READY -> RUNNING
+[t=158] P1.T1 RUNNING -> READY      (quantum expired)
+[t=158] P1.T1 READY -> RUNNING
+[t=163] P1.T1 RUNNING -> READY      (quantum expired)
+[t=163] P1.T1 READY -> RUNNING
+[t=168] P1.T1 RUNNING -> READY      (quantum expired)
+[t=168] P1.T1 READY -> RUNNING
+[t=173] P1.T1 RUNNING -> READY      (quantum expired)
+[t=173] P1.T1 READY -> RUNNING
+[t=178] P1.T1 RUNNING -> READY      (quantum expired)
+[t=178] P1.T1 READY -> RUNNING
+[t=183] P1.T1 RUNNING -> READY      (quantum expired)
+[t=183] P1.T1 READY -> RUNNING
+[t=188] P1.T1 RUNNING -> READY      (quantum expired)
+[t=188] P1.T1 READY -> RUNNING
+[t=193] P1.T1 RUNNING -> READY      (quantum expired)
+[t=193] P1.T1 READY -> RUNNING
+[t=198] P1.T1 RUNNING -> READY      (quantum expired)
+[t=198] P1.T1 READY -> RUNNING
+[t=203] P1.T1 RUNNING -> READY      (quantum expired)
+[t=203] P1.T1 READY -> RUNNING
+[t=208] P1.T1 RUNNING -> READY      (quantum expired)
+[t=208] P1.T1 READY -> RUNNING
+[t=213] P1.T1 RUNNING -> READY      (quantum expired)
+[t=213] P1.T1 READY -> RUNNING
+[t=218] P1.T1 RUNNING -> READY      (quantum expired)
+[t=218] P1.T1 READY -> RUNNING
+[t=223] P1.T1 RUNNING -> READY      (quantum expired)
+[t=223] P1.T1 READY -> RUNNING
+[t=228] P1.T1 RUNNING -> READY      (quantum expired)
+[t=228] P1.T1 READY -> RUNNING
+[t=233] P1.T1 RUNNING -> READY      (quantum expired)
+[t=233] P1.T1 READY -> RUNNING
+200 
+[t=238] P1.T1 RUNNING -> READY      (quantum expired)
+[t=238] P1.T1 READY -> RUNNING
+[t=239] P1.T1 RUNNING -> EXIT      (syscall exit)
+vm16> quit

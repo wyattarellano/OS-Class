@@ -1,0 +1,133 @@
+[boot] VM-16: 4096 words, OS 0x000-0x0FF, 15 partitions of 256 words
+[boot] executing script file 'tests/scripts/T14a.txt'
+vm16> log off
+[os] transition logging OFF
+vm16> run burst 5
+[os] P1 created (burst_5), partition 1, BASE=0x100, main thread T1
+vm16> go
+vm16> run burst 5
+[os] P2 created (burst_5), partition 1, BASE=0x100, main thread T2
+vm16> go
+vm16> run burst 5
+[os] P3 created (burst_5), partition 1, BASE=0x100, main thread T3
+vm16> go
+vm16> run burst 5
+[os] P4 created (burst_5), partition 1, BASE=0x100, main thread T4
+vm16> go
+vm16> run burst 5
+[os] P5 created (burst_5), partition 1, BASE=0x100, main thread T5
+vm16> go
+vm16> run burst 5
+[os] P6 created (burst_5), partition 1, BASE=0x100, main thread T6
+vm16> go
+vm16> run burst 5
+[os] P7 created (burst_5), partition 1, BASE=0x100, main thread T7
+vm16> go
+vm16> run burst 5
+[os] P8 created (burst_5), partition 1, BASE=0x100, main thread T8
+vm16> go
+vm16> run burst 5
+[os] P9 created (burst_5), partition 1, BASE=0x100, main thread T9
+vm16> go
+vm16> run burst 5
+[os] P10 created (burst_5), partition 1, BASE=0x100, main thread T10
+vm16> go
+vm16> run burst 5
+[os] P11 created (burst_5), partition 1, BASE=0x100, main thread T11
+vm16> go
+vm16> run burst 5
+[os] P12 created (burst_5), partition 1, BASE=0x100, main thread T12
+vm16> go
+vm16> run burst 5
+[os] P13 created (burst_5), partition 1, BASE=0x100, main thread T13
+vm16> go
+vm16> run burst 5
+[os] P14 created (burst_5), partition 1, BASE=0x100, main thread T14
+vm16> go
+vm16> run burst 5
+[os] P15 created (burst_5), partition 1, BASE=0x100, main thread T15
+vm16> go
+vm16> run burst 5
+[os] P16 created (burst_5), partition 1, BASE=0x100, main thread T16
+vm16> go
+vm16> run burst 5
+[os] P17 created (burst_5), partition 1, BASE=0x100, main thread T17
+vm16> go
+vm16> run burst 5
+[os] P18 created (burst_5), partition 1, BASE=0x100, main thread T18
+vm16> go
+vm16> run burst 5
+[os] P19 created (burst_5), partition 1, BASE=0x100, main thread T19
+vm16> go
+vm16> run burst 5
+[os] P20 created (burst_5), partition 1, BASE=0x100, main thread T20
+vm16> go
+vm16> run burst 5
+[os] P21 created (burst_5), partition 1, BASE=0x100, main thread T21
+vm16> go
+vm16> run burst 5
+[os] P22 created (burst_5), partition 1, BASE=0x100, main thread T22
+vm16> go
+vm16> run burst 5
+[os] P23 created (burst_5), partition 1, BASE=0x100, main thread T23
+vm16> go
+vm16> run burst 5
+[os] P24 created (burst_5), partition 1, BASE=0x100, main thread T24
+vm16> go
+vm16> run burst 5
+[os] P25 created (burst_5), partition 1, BASE=0x100, main thread T25
+vm16> go
+vm16> run burst 5
+[os] P26 created (burst_5), partition 1, BASE=0x100, main thread T26
+vm16> go
+vm16> run burst 5
+[os] P27 created (burst_5), partition 1, BASE=0x100, main thread T27
+vm16> go
+vm16> run burst 5
+[os] P28 created (burst_5), partition 1, BASE=0x100, main thread T28
+vm16> go
+vm16> run burst 5
+[os] P29 created (burst_5), partition 1, BASE=0x100, main thread T29
+vm16> go
+vm16> run burst 5
+[os] P30 created (burst_5), partition 1, BASE=0x100, main thread T30
+vm16> go
+vm16> run burst 5
+[os] P31 created (burst_5), partition 1, BASE=0x100, main thread T31
+vm16> go
+vm16> run burst 5
+[os] P32 created (burst_5), partition 1, BASE=0x100, main thread T32
+vm16> go
+vm16> run burst 5
+[os] P33 created (burst_5), partition 1, BASE=0x100, main thread T33
+vm16> go
+vm16> run burst 5
+[os] P34 created (burst_5), partition 1, BASE=0x100, main thread T34
+vm16> go
+vm16> run burst 5
+[os] P35 created (burst_5), partition 1, BASE=0x100, main thread T35
+vm16> go
+vm16> run burst 5
+[os] P36 created (burst_5), partition 1, BASE=0x100, main thread T36
+vm16> go
+vm16> run burst 5
+[os] P37 created (burst_5), partition 1, BASE=0x100, main thread T37
+vm16> go
+vm16> run burst 5
+[os] P38 created (burst_5), partition 1, BASE=0x100, main thread T38
+vm16> go
+vm16> run burst 5
+[os] P39 created (burst_5), partition 1, BASE=0x100, main thread T39
+vm16> go
+vm16> run burst 5
+[os] P40 created (burst_5), partition 1, BASE=0x100, main thread T40
+vm16> go
+vm16> ps
+
+=== Process Table ===
+PID   PPID    STATE    PART   NAME         EXIT   CPU   
+
+=== Thread Table ===
+TID   PID   STATE    PC       AC       CPU    WAITING_FOR 
+
+vm16> quit

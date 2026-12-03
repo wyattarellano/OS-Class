@@ -1,0 +1,9 @@
+cpus=4 run=1 real=0.80 user=0.78 sys=0.00 cpu=97%
+cpus=4 run=2 real=0.82 user=0.78 sys=0.00 cpu=95%
+cpus=4 run=3 real=0.81 user=0.78 sys=0.00 cpu=96%
+cpus=4,5 run=1 real=0.41 user=0.79 sys=0.00 cpu=191%
+cpus=4,5 run=2 real=0.42 user=0.79 sys=0.00 cpu=188%
+cpus=4,5 run=3 real=0.41 user=0.79 sys=0.00 cpu=191%
+cpus=4-7 run=1 real=0.25 user=0.82 sys=0.00 cpu=334%
+cpus=4-7 run=2 real=0.25 user=0.82 sys=0.00 cpu=331%
+cpus=4-7 run=3 real=0.24 user=0.83 sys=0.00 cpu=348%

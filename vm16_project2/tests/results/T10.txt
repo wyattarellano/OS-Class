@@ -1,0 +1,28 @@
+[boot] VM-16: 4096 words, OS 0x000-0x0FF, 15 partitions of 256 words
+[boot] executing script file 'tests/scripts/T10.txt'
+vm16> log off
+[os] transition logging OFF
+vm16> run threaddemo
+[os] P1 created (threaddemo), partition 1, BASE=0x100, main thread T1
+vm16> step 12
+0 
+vm16> ps
+
+=== Process Table ===
+PID   PPID    STATE    PART   NAME         EXIT   CPU   
+1     0       RUNNING  1      threaddemo   0      12    
+
+=== Thread Table ===
+TID   PID   STATE    PC       AC       CPU    WAITING_FOR 
+1     1     RUNNING  0x005    3        6      none        
+2     1     READY    0x01E    4        5      none        
+3     1     BLOCKED  0x023    0        1      I/O device  
+
+vm16> go
+0 
+777 
+20 
+20 
+40 
+200 
+vm16> quit

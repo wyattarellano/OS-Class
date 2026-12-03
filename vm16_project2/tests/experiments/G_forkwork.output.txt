@@ -1,0 +1,210 @@
+[boot] VM-16: 4096 words, OS 0x000-0x0FF, 15 partitions of 256 words
+[boot] executing script file 'tests/experiments/G_forkwork.script.txt'
+vm16> sched rr 5
+[os] scheduler set to Round Robin, quantum 5 instructions
+vm16> run forkwork
+[t=0] P1.T1 NEW -> READY      (thread created)
+[os] P1 created (forkwork), partition 1, BASE=0x100, main thread T1
+vm16> go
+[t=0] P1.T1 READY -> RUNNING
+[t=1] P2.T2 NEW -> READY      (forked from parent)
+[t=3] P3.T3 NEW -> READY      (forked from parent)
+[t=5] P1.T1 RUNNING -> READY      (quantum expired)
+[t=7] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=12] P2.T2 RUNNING -> READY      (quantum expired)
+[t=14] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=19] P3.T3 RUNNING -> READY      (quantum expired)
+[t=21] P1.T1 READY -> RUNNING      (2 cycles switch overhead)
+[t=22] P1.T1 RUNNING -> BLOCKED      (waiting for child)
+[t=24] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=29] P2.T2 RUNNING -> READY      (quantum expired)
+[t=31] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=36] P3.T3 RUNNING -> READY      (quantum expired)
+[t=38] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=43] P2.T2 RUNNING -> READY      (quantum expired)
+[t=45] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=50] P3.T3 RUNNING -> READY      (quantum expired)
+[t=52] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=57] P2.T2 RUNNING -> READY      (quantum expired)
+[t=59] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=64] P3.T3 RUNNING -> READY      (quantum expired)
+[t=66] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=71] P2.T2 RUNNING -> READY      (quantum expired)
+[t=73] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=78] P3.T3 RUNNING -> READY      (quantum expired)
+[t=80] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=85] P2.T2 RUNNING -> READY      (quantum expired)
+[t=87] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=92] P3.T3 RUNNING -> READY      (quantum expired)
+[t=94] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=99] P2.T2 RUNNING -> READY      (quantum expired)
+[t=101] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=106] P3.T3 RUNNING -> READY      (quantum expired)
+[t=108] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=113] P2.T2 RUNNING -> READY      (quantum expired)
+[t=115] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=120] P3.T3 RUNNING -> READY      (quantum expired)
+[t=122] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=127] P2.T2 RUNNING -> READY      (quantum expired)
+[t=129] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=134] P3.T3 RUNNING -> READY      (quantum expired)
+[t=136] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=141] P2.T2 RUNNING -> READY      (quantum expired)
+[t=143] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=148] P3.T3 RUNNING -> READY      (quantum expired)
+[t=150] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=155] P2.T2 RUNNING -> READY      (quantum expired)
+[t=157] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=162] P3.T3 RUNNING -> READY      (quantum expired)
+[t=164] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=169] P2.T2 RUNNING -> READY      (quantum expired)
+[t=171] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=176] P3.T3 RUNNING -> READY      (quantum expired)
+[t=178] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=183] P2.T2 RUNNING -> READY      (quantum expired)
+[t=185] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=190] P3.T3 RUNNING -> READY      (quantum expired)
+[t=192] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=197] P2.T2 RUNNING -> READY      (quantum expired)
+[t=199] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=204] P3.T3 RUNNING -> READY      (quantum expired)
+[t=206] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=211] P2.T2 RUNNING -> READY      (quantum expired)
+[t=213] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=218] P3.T3 RUNNING -> READY      (quantum expired)
+[t=220] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=225] P2.T2 RUNNING -> READY      (quantum expired)
+[t=227] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=232] P3.T3 RUNNING -> READY      (quantum expired)
+[t=234] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=239] P2.T2 RUNNING -> READY      (quantum expired)
+[t=241] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=246] P3.T3 RUNNING -> READY      (quantum expired)
+[t=248] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=253] P2.T2 RUNNING -> READY      (quantum expired)
+[t=255] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=260] P3.T3 RUNNING -> READY      (quantum expired)
+[t=262] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=267] P2.T2 RUNNING -> READY      (quantum expired)
+[t=269] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=274] P3.T3 RUNNING -> READY      (quantum expired)
+[t=276] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=281] P2.T2 RUNNING -> READY      (quantum expired)
+[t=283] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=288] P3.T3 RUNNING -> READY      (quantum expired)
+[t=290] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=295] P2.T2 RUNNING -> READY      (quantum expired)
+[t=297] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=302] P3.T3 RUNNING -> READY      (quantum expired)
+[t=304] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=309] P2.T2 RUNNING -> READY      (quantum expired)
+[t=311] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=316] P3.T3 RUNNING -> READY      (quantum expired)
+[t=318] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=323] P2.T2 RUNNING -> READY      (quantum expired)
+[t=325] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=330] P3.T3 RUNNING -> READY      (quantum expired)
+[t=332] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=337] P2.T2 RUNNING -> READY      (quantum expired)
+[t=339] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=344] P3.T3 RUNNING -> READY      (quantum expired)
+[t=346] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=351] P2.T2 RUNNING -> READY      (quantum expired)
+[t=353] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=358] P3.T3 RUNNING -> READY      (quantum expired)
+[t=360] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=365] P2.T2 RUNNING -> READY      (quantum expired)
+[t=367] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=372] P3.T3 RUNNING -> READY      (quantum expired)
+[t=374] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=379] P2.T2 RUNNING -> READY      (quantum expired)
+[t=381] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=386] P3.T3 RUNNING -> READY      (quantum expired)
+[t=388] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=393] P2.T2 RUNNING -> READY      (quantum expired)
+[t=395] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=400] P3.T3 RUNNING -> READY      (quantum expired)
+[t=402] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=407] P2.T2 RUNNING -> READY      (quantum expired)
+[t=409] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=414] P3.T3 RUNNING -> READY      (quantum expired)
+[t=416] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=421] P2.T2 RUNNING -> READY      (quantum expired)
+[t=423] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=428] P3.T3 RUNNING -> READY      (quantum expired)
+[t=430] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=435] P2.T2 RUNNING -> READY      (quantum expired)
+[t=437] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=442] P3.T3 RUNNING -> READY      (quantum expired)
+[t=444] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=449] P2.T2 RUNNING -> READY      (quantum expired)
+[t=451] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=456] P3.T3 RUNNING -> READY      (quantum expired)
+[t=458] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=463] P2.T2 RUNNING -> READY      (quantum expired)
+[t=465] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=469] P3.T3 RUNNING -> EXIT      (syscall exit)
+[t=469] P1.T1 BLOCKED -> READY      (child exited)
+[t=471] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=476] P2.T2 RUNNING -> READY      (quantum expired)
+[t=478] P1.T1 READY -> RUNNING      (2 cycles switch overhead)
+20 [t=481] P1.T1 RUNNING -> BLOCKED      (waiting for child)
+[t=483] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=488] P2.T2 RUNNING -> READY      (quantum expired)
+[t=488] P2.T2 READY -> RUNNING
+[t=493] P2.T2 RUNNING -> READY      (quantum expired)
+[t=493] P2.T2 READY -> RUNNING
+[t=498] P2.T2 RUNNING -> READY      (quantum expired)
+[t=498] P2.T2 READY -> RUNNING
+[t=503] P2.T2 RUNNING -> READY      (quantum expired)
+[t=503] P2.T2 READY -> RUNNING
+[t=508] P2.T2 RUNNING -> READY      (quantum expired)
+[t=508] P2.T2 READY -> RUNNING
+[t=513] P2.T2 RUNNING -> READY      (quantum expired)
+[t=513] P2.T2 READY -> RUNNING
+[t=518] P2.T2 RUNNING -> READY      (quantum expired)
+[t=518] P2.T2 READY -> RUNNING
+[t=523] P2.T2 RUNNING -> READY      (quantum expired)
+[t=523] P2.T2 READY -> RUNNING
+[t=528] P2.T2 RUNNING -> READY      (quantum expired)
+[t=528] P2.T2 READY -> RUNNING
+[t=533] P2.T2 RUNNING -> READY      (quantum expired)
+[t=533] P2.T2 READY -> RUNNING
+[t=538] P2.T2 RUNNING -> READY      (quantum expired)
+[t=538] P2.T2 READY -> RUNNING
+[t=543] P2.T2 RUNNING -> READY      (quantum expired)
+[t=543] P2.T2 READY -> RUNNING
+[t=548] P2.T2 RUNNING -> READY      (quantum expired)
+[t=548] P2.T2 READY -> RUNNING
+[t=553] P2.T2 RUNNING -> READY      (quantum expired)
+[t=553] P2.T2 READY -> RUNNING
+[t=555] P2.T2 RUNNING -> EXIT      (syscall exit)
+[t=555] P1.T1 BLOCKED -> READY      (child exited)
+[t=557] P1.T1 READY -> RUNNING      (2 cycles switch overhead)
+30 
+0 
+[t=562] P1.T1 RUNNING -> READY      (quantum expired)
+[t=562] P1.T1 READY -> RUNNING
+[t=563] P1.T1 RUNNING -> EXIT      (syscall exit)
+vm16> stats
+
+=== Scheduling Statistics ===
+Policy: Round Robin (quantum = 5 instructions)
+Total simulated cycles: 563
+User instructions:      421 (74.8%)
+Kernel overhead cycles: 142 (25.2%)
+Idle cycles:            0 (0.0%)
+Process switches:       71
+Thread switches:        0
+
+PID   NAME             EXIT   ARRIVAL  START    FINISH   CPU    WAITING  TURNAROUND  RESPONSE
+1     forkwork         0      0        0        563      15     27       563         0       
+2     forkwork_child   30     1        7        555      242    312      554         6       
+3     forkwork_child   20     3        14       469      164    302      466         11      
+
+Average Turnaround Time: 527.67 cycles
+Average Waiting Time:    213.67 cycles
+Average Response Time:   5.67 cycles
+Throughput:              0.53 processes / 100 cycles
+
+vm16> quit

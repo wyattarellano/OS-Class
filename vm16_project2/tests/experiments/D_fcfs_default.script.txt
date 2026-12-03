@@ -1,0 +1,9 @@
+log off
+sched fcfs
+run burst 30
+run burst 12
+run burst 20
+at 5 run burst 8
+go
+stats
+quit

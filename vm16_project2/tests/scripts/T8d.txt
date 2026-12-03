@@ -1,0 +1,8 @@
+log off
+sched fcfs
+run forkfull
+go
+ps
+run countdown
+go
+quit

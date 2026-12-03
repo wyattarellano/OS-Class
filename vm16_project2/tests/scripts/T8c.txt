@@ -1,0 +1,7 @@
+log off
+sched rr 5
+run orphan
+step 12
+ps
+go
+quit

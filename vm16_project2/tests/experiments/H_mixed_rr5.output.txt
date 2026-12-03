@@ -1,0 +1,277 @@
+[boot] VM-16: 4096 words, OS 0x000-0x0FF, 15 partitions of 256 words
+[boot] executing script file 'tests/experiments/H_mixed_rr5.script.txt'
+vm16> sched rr 5
+[os] scheduler set to Round Robin, quantum 5 instructions
+vm16> run longloop
+[t=0] P1.T1 NEW -> READY      (thread created)
+[os] P1 created (longloop), partition 1, BASE=0x100, main thread T1
+vm16> run iobound
+[t=0] P2.T2 NEW -> READY      (thread created)
+[os] P2 created (iobound), partition 2, BASE=0x200, main thread T2
+vm16> run iobound
+[t=0] P3.T3 NEW -> READY      (thread created)
+[os] P3 created (iobound), partition 3, BASE=0x300, main thread T3
+vm16> go
+[t=0] P1.T1 READY -> RUNNING
+[t=5] P1.T1 RUNNING -> READY      (quantum expired)
+[t=7] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+3 [t=10] P2.T2 RUNNING -> BLOCKED      (I/O request)
+[t=12] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+3 [t=15] P3.T3 RUNNING -> BLOCKED      (I/O request)
+[t=17] P1.T1 READY -> RUNNING      (2 cycles switch overhead)
+[t=22] P1.T1 RUNNING -> READY      (quantum expired)
+[t=22] P1.T1 READY -> RUNNING
+[t=25] P2.T2 BLOCKED -> READY      (I/O completed)
+[t=27] P1.T1 RUNNING -> READY      (quantum expired)
+[t=29] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=34] P2.T2 RUNNING -> READY      (quantum expired)
+[t=36] P1.T1 READY -> RUNNING      (2 cycles switch overhead)
+[t=40] P3.T3 BLOCKED -> READY      (I/O completed)
+[t=41] P1.T1 RUNNING -> READY      (quantum expired)
+[t=43] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+2 [t=46] P2.T2 RUNNING -> BLOCKED      (I/O request)
+[t=48] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=53] P3.T3 RUNNING -> READY      (quantum expired)
+[t=55] P1.T1 READY -> RUNNING      (2 cycles switch overhead)
+[t=60] P1.T1 RUNNING -> READY      (quantum expired)
+[t=62] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=62] P2.T2 BLOCKED -> READY      (I/O completed)
+2 [t=65] P3.T3 RUNNING -> BLOCKED      (I/O request)
+[t=67] P1.T1 READY -> RUNNING      (2 cycles switch overhead)
+[t=72] P1.T1 RUNNING -> READY      (quantum expired)
+[t=74] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=79] P2.T2 RUNNING -> READY      (quantum expired)
+[t=81] P1.T1 READY -> RUNNING      (2 cycles switch overhead)
+[t=81] P3.T3 BLOCKED -> READY      (I/O completed)
+[t=86] P1.T1 RUNNING -> READY      (quantum expired)
+[t=88] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+1 [t=91] P2.T2 RUNNING -> BLOCKED      (I/O request)
+[t=93] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=98] P3.T3 RUNNING -> READY      (quantum expired)
+[t=100] P1.T1 READY -> RUNNING      (2 cycles switch overhead)
+[t=105] P1.T1 RUNNING -> READY      (quantum expired)
+[t=107] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=107] P2.T2 BLOCKED -> READY      (I/O completed)
+1 [t=110] P3.T3 RUNNING -> BLOCKED      (I/O request)
+[t=112] P1.T1 READY -> RUNNING      (2 cycles switch overhead)
+[t=117] P1.T1 RUNNING -> READY      (quantum expired)
+[t=119] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+
+[t=124] P2.T2 RUNNING -> READY      (quantum expired)
+[t=126] P1.T1 READY -> RUNNING      (2 cycles switch overhead)
+[t=126] P3.T3 BLOCKED -> READY      (I/O completed)
+[t=131] P1.T1 RUNNING -> READY      (quantum expired)
+[t=133] P2.T2 READY -> RUNNING      (2 cycles switch overhead)
+[t=135] P2.T2 RUNNING -> EXIT      (syscall exit)
+[t=137] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+
+[t=142] P3.T3 RUNNING -> READY      (quantum expired)
+[t=144] P1.T1 READY -> RUNNING      (2 cycles switch overhead)
+[t=149] P1.T1 RUNNING -> READY      (quantum expired)
+[t=151] P3.T3 READY -> RUNNING      (2 cycles switch overhead)
+[t=153] P3.T3 RUNNING -> EXIT      (syscall exit)
+[t=155] P1.T1 READY -> RUNNING      (2 cycles switch overhead)
+[t=160] P1.T1 RUNNING -> READY      (quantum expired)
+[t=160] P1.T1 READY -> RUNNING
+[t=165] P1.T1 RUNNING -> READY      (quantum expired)
+[t=165] P1.T1 READY -> RUNNING
+[t=170] P1.T1 RUNNING -> READY      (quantum expired)
+[t=170] P1.T1 READY -> RUNNING
+[t=175] P1.T1 RUNNING -> READY      (quantum expired)
+[t=175] P1.T1 READY -> RUNNING
+[t=180] P1.T1 RUNNING -> READY      (quantum expired)
+[t=180] P1.T1 READY -> RUNNING
+[t=185] P1.T1 RUNNING -> READY      (quantum expired)
+[t=185] P1.T1 READY -> RUNNING
+[t=190] P1.T1 RUNNING -> READY      (quantum expired)
+[t=190] P1.T1 READY -> RUNNING
+[t=195] P1.T1 RUNNING -> READY      (quantum expired)
+[t=195] P1.T1 READY -> RUNNING
+[t=200] P1.T1 RUNNING -> READY      (quantum expired)
+[t=200] P1.T1 READY -> RUNNING
+[t=205] P1.T1 RUNNING -> READY      (quantum expired)
+[t=205] P1.T1 READY -> RUNNING
+[t=210] P1.T1 RUNNING -> READY      (quantum expired)
+[t=210] P1.T1 READY -> RUNNING
+[t=215] P1.T1 RUNNING -> READY      (quantum expired)
+[t=215] P1.T1 READY -> RUNNING
+[t=220] P1.T1 RUNNING -> READY      (quantum expired)
+[t=220] P1.T1 READY -> RUNNING
+[t=225] P1.T1 RUNNING -> READY      (quantum expired)
+[t=225] P1.T1 READY -> RUNNING
+[t=230] P1.T1 RUNNING -> READY      (quantum expired)
+[t=230] P1.T1 READY -> RUNNING
+[t=235] P1.T1 RUNNING -> READY      (quantum expired)
+[t=235] P1.T1 READY -> RUNNING
+[t=240] P1.T1 RUNNING -> READY      (quantum expired)
+[t=240] P1.T1 READY -> RUNNING
+[t=245] P1.T1 RUNNING -> READY      (quantum expired)
+[t=245] P1.T1 READY -> RUNNING
+[t=250] P1.T1 RUNNING -> READY      (quantum expired)
+[t=250] P1.T1 READY -> RUNNING
+[t=255] P1.T1 RUNNING -> READY      (quantum expired)
+[t=255] P1.T1 READY -> RUNNING
+[t=260] P1.T1 RUNNING -> READY      (quantum expired)
+[t=260] P1.T1 READY -> RUNNING
+[t=265] P1.T1 RUNNING -> READY      (quantum expired)
+[t=265] P1.T1 READY -> RUNNING
+[t=270] P1.T1 RUNNING -> READY      (quantum expired)
+[t=270] P1.T1 READY -> RUNNING
+[t=275] P1.T1 RUNNING -> READY      (quantum expired)
+[t=275] P1.T1 READY -> RUNNING
+[t=280] P1.T1 RUNNING -> READY      (quantum expired)
+[t=280] P1.T1 READY -> RUNNING
+[t=285] P1.T1 RUNNING -> READY      (quantum expired)
+[t=285] P1.T1 READY -> RUNNING
+[t=290] P1.T1 RUNNING -> READY      (quantum expired)
+[t=290] P1.T1 READY -> RUNNING
+[t=295] P1.T1 RUNNING -> READY      (quantum expired)
+[t=295] P1.T1 READY -> RUNNING
+[t=300] P1.T1 RUNNING -> READY      (quantum expired)
+[t=300] P1.T1 READY -> RUNNING
+[t=305] P1.T1 RUNNING -> READY      (quantum expired)
+[t=305] P1.T1 READY -> RUNNING
+[t=310] P1.T1 RUNNING -> READY      (quantum expired)
+[t=310] P1.T1 READY -> RUNNING
+[t=315] P1.T1 RUNNING -> READY      (quantum expired)
+[t=315] P1.T1 READY -> RUNNING
+[t=320] P1.T1 RUNNING -> READY      (quantum expired)
+[t=320] P1.T1 READY -> RUNNING
+[t=325] P1.T1 RUNNING -> READY      (quantum expired)
+[t=325] P1.T1 READY -> RUNNING
+[t=330] P1.T1 RUNNING -> READY      (quantum expired)
+[t=330] P1.T1 READY -> RUNNING
+[t=335] P1.T1 RUNNING -> READY      (quantum expired)
+[t=335] P1.T1 READY -> RUNNING
+[t=340] P1.T1 RUNNING -> READY      (quantum expired)
+[t=340] P1.T1 READY -> RUNNING
+[t=345] P1.T1 RUNNING -> READY      (quantum expired)
+[t=345] P1.T1 READY -> RUNNING
+[t=350] P1.T1 RUNNING -> READY      (quantum expired)
+[t=350] P1.T1 READY -> RUNNING
+[t=355] P1.T1 RUNNING -> READY      (quantum expired)
+[t=355] P1.T1 READY -> RUNNING
+[t=360] P1.T1 RUNNING -> READY      (quantum expired)
+[t=360] P1.T1 READY -> RUNNING
+[t=365] P1.T1 RUNNING -> READY      (quantum expired)
+[t=365] P1.T1 READY -> RUNNING
+[t=370] P1.T1 RUNNING -> READY      (quantum expired)
+[t=370] P1.T1 READY -> RUNNING
+[t=375] P1.T1 RUNNING -> READY      (quantum expired)
+[t=375] P1.T1 READY -> RUNNING
+[t=380] P1.T1 RUNNING -> READY      (quantum expired)
+[t=380] P1.T1 READY -> RUNNING
+[t=385] P1.T1 RUNNING -> READY      (quantum expired)
+[t=385] P1.T1 READY -> RUNNING
+[t=390] P1.T1 RUNNING -> READY      (quantum expired)
+[t=390] P1.T1 READY -> RUNNING
+[t=395] P1.T1 RUNNING -> READY      (quantum expired)
+[t=395] P1.T1 READY -> RUNNING
+[t=400] P1.T1 RUNNING -> READY      (quantum expired)
+[t=400] P1.T1 READY -> RUNNING
+[t=405] P1.T1 RUNNING -> READY      (quantum expired)
+[t=405] P1.T1 READY -> RUNNING
+[t=410] P1.T1 RUNNING -> READY      (quantum expired)
+[t=410] P1.T1 READY -> RUNNING
+[t=415] P1.T1 RUNNING -> READY      (quantum expired)
+[t=415] P1.T1 READY -> RUNNING
+[t=420] P1.T1 RUNNING -> READY      (quantum expired)
+[t=420] P1.T1 READY -> RUNNING
+[t=425] P1.T1 RUNNING -> READY      (quantum expired)
+[t=425] P1.T1 READY -> RUNNING
+[t=430] P1.T1 RUNNING -> READY      (quantum expired)
+[t=430] P1.T1 READY -> RUNNING
+[t=435] P1.T1 RUNNING -> READY      (quantum expired)
+[t=435] P1.T1 READY -> RUNNING
+[t=440] P1.T1 RUNNING -> READY      (quantum expired)
+[t=440] P1.T1 READY -> RUNNING
+[t=445] P1.T1 RUNNING -> READY      (quantum expired)
+[t=445] P1.T1 READY -> RUNNING
+[t=450] P1.T1 RUNNING -> READY      (quantum expired)
+[t=450] P1.T1 READY -> RUNNING
+[t=455] P1.T1 RUNNING -> READY      (quantum expired)
+[t=455] P1.T1 READY -> RUNNING
+[t=460] P1.T1 RUNNING -> READY      (quantum expired)
+[t=460] P1.T1 READY -> RUNNING
+[t=465] P1.T1 RUNNING -> READY      (quantum expired)
+[t=465] P1.T1 READY -> RUNNING
+[t=470] P1.T1 RUNNING -> READY      (quantum expired)
+[t=470] P1.T1 READY -> RUNNING
+[t=475] P1.T1 RUNNING -> READY      (quantum expired)
+[t=475] P1.T1 READY -> RUNNING
+[t=480] P1.T1 RUNNING -> READY      (quantum expired)
+[t=480] P1.T1 READY -> RUNNING
+[t=485] P1.T1 RUNNING -> READY      (quantum expired)
+[t=485] P1.T1 READY -> RUNNING
+[t=490] P1.T1 RUNNING -> READY      (quantum expired)
+[t=490] P1.T1 READY -> RUNNING
+[t=495] P1.T1 RUNNING -> READY      (quantum expired)
+[t=495] P1.T1 READY -> RUNNING
+[t=500] P1.T1 RUNNING -> READY      (quantum expired)
+[t=500] P1.T1 READY -> RUNNING
+[t=505] P1.T1 RUNNING -> READY      (quantum expired)
+[t=505] P1.T1 READY -> RUNNING
+[t=510] P1.T1 RUNNING -> READY      (quantum expired)
+[t=510] P1.T1 READY -> RUNNING
+[t=515] P1.T1 RUNNING -> READY      (quantum expired)
+[t=515] P1.T1 READY -> RUNNING
+[t=520] P1.T1 RUNNING -> READY      (quantum expired)
+[t=520] P1.T1 READY -> RUNNING
+[t=525] P1.T1 RUNNING -> READY      (quantum expired)
+[t=525] P1.T1 READY -> RUNNING
+[t=530] P1.T1 RUNNING -> READY      (quantum expired)
+[t=530] P1.T1 READY -> RUNNING
+[t=535] P1.T1 RUNNING -> READY      (quantum expired)
+[t=535] P1.T1 READY -> RUNNING
+[t=540] P1.T1 RUNNING -> READY      (quantum expired)
+[t=540] P1.T1 READY -> RUNNING
+[t=545] P1.T1 RUNNING -> READY      (quantum expired)
+[t=545] P1.T1 READY -> RUNNING
+[t=550] P1.T1 RUNNING -> READY      (quantum expired)
+[t=550] P1.T1 READY -> RUNNING
+[t=555] P1.T1 RUNNING -> READY      (quantum expired)
+[t=555] P1.T1 READY -> RUNNING
+[t=560] P1.T1 RUNNING -> READY      (quantum expired)
+[t=560] P1.T1 READY -> RUNNING
+[t=565] P1.T1 RUNNING -> READY      (quantum expired)
+[t=565] P1.T1 READY -> RUNNING
+[t=570] P1.T1 RUNNING -> READY      (quantum expired)
+[t=570] P1.T1 READY -> RUNNING
+[t=575] P1.T1 RUNNING -> READY      (quantum expired)
+[t=575] P1.T1 READY -> RUNNING
+[t=580] P1.T1 RUNNING -> READY      (quantum expired)
+[t=580] P1.T1 READY -> RUNNING
+[t=585] P1.T1 RUNNING -> READY      (quantum expired)
+[t=585] P1.T1 READY -> RUNNING
+[t=590] P1.T1 RUNNING -> READY      (quantum expired)
+[t=590] P1.T1 READY -> RUNNING
+[t=595] P1.T1 RUNNING -> READY      (quantum expired)
+[t=595] P1.T1 READY -> RUNNING
+[t=600] P1.T1 RUNNING -> READY      (quantum expired)
+[t=600] P1.T1 READY -> RUNNING
+100 
+[t=605] P1.T1 RUNNING -> READY      (quantum expired)
+[t=605] P1.T1 READY -> RUNNING
+[t=606] P1.T1 RUNNING -> EXIT      (syscall exit)
+vm16> stats
+
+=== Scheduling Statistics ===
+Policy: Round Robin (quantum = 5 instructions)
+Total simulated cycles: 606
+User instructions:      558 (92.1%)
+Kernel overhead cycles: 48 (7.9%)
+Idle cycles:            0 (0.0%)
+Process switches:       24
+Thread switches:        0
+
+PID   NAME             EXIT   ARRIVAL  START    FINISH   CPU    WAITING  TURNAROUND  RESPONSE
+1     longloop         100    0        0        606      506    100      606         0       
+2     iobound          0      0        7        135      26     62       135         7       
+3     iobound          0      0        12       153      26     70       153         12      
+
+Average Turnaround Time: 298.00 cycles
+Average Waiting Time:    77.33 cycles
+Average Response Time:   6.33 cycles
+Throughput:              0.50 processes / 100 cycles
+
+vm16> quit

@@ -1,0 +1,8 @@
+log off
+sched rr 5
+run burst 186
+run burst 186
+run burst 186
+go
+stats
+quit
